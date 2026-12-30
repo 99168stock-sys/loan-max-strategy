@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="description" content="軍人月薪 8.5 萬＋股票市值 1,000 萬的信貸、股票質押、房貸增貸最高額度試算與送件攻略，2026-12-30 查核。">
+<meta name="theme-color" content="#0e2a3f">
 <link rel="icon" href="data:,">
 <title>信貸房貸最高額度攻略</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -182,7 +184,10 @@ td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight
 .compliance{background:var(--red-soft);border:1.5px solid var(--red);border-radius:var(--radius);padding:16px 18px}
 .compliance h3{margin:0 0 8px;color:var(--red)}
 .compliance ul{margin:0;padding-left:1.2em}
+section{scroll-margin-top:16px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+@media print{body{padding-bottom:0}.stickybar,nav.toc,.presets,.toggles,.copybtn,.tabs{display:none!important}.card,.bank,.channel,.steps li{box-shadow:none}section{break-inside:avoid}}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0d47a1">
@@ -201,7 +206,7 @@ td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight
     </div>
     <div class="alert" role="note">
       <b>2026 年最重要新規：股票市值不能再灌水信貸了。</b>
-      <p>金管會要求信貸回歸 <span class="mono">DBR 22 倍</span>——股票／ETF 市值不得再折算計入月收入。群組裡「股票認列 10–30%、凱基 12%（上限年收 30%）、連線 28%（上限年收 100%）」都是<b>舊制，已失效</b>。現在能認列的主要是薪資、股息（國內 54C／國外 71）、房租與保單現金價值，仍以各銀行審核為準。</p>
+      <p>金管會要求信貸回歸 <span class="mono">DBR 22 倍</span>——股票／ETF 市值不得再折算計入月收入。群組裡「股票認列 10–30%、凱基 12%（上限年收 30%）、連線 28%（上限年收 100%）」都是<b>舊制，已失效</b>。現在能認列的主要是薪資、股息（國內 54C／國外 71）與房租；保單現金價值可辦保單借款、不佔 22 倍，但不是收入認列。仍以各銀行審核為準。</p>
     </div>
   </div>
 </header>
@@ -295,11 +300,12 @@ td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight
         <thead><tr><th>情境</th><th class="num">月付</th><th class="num">總利息</th></tr></thead>
         <tbody>
           <tr><td>國軍專案 7 年・2.121%</td><td class="num">23,975 元</td><td class="num">約 14.4 萬</td></tr>
+          <tr><td>10 年期・2.32%（樂天貸起始利率）</td><td class="num">17,476 元</td><td class="num">約 22.7 萬</td></tr>
           <tr><td>10 年期・2.58%（台新 Richart 起始利率）</td><td class="num">17,697 元</td><td class="num">約 25.4 萬</td></tr>
           <tr><td>10 年期・3.28%（凱基十年期起始利率）</td><td class="num">18,300 元</td><td class="num">約 32.6 萬</td></tr>
         </tbody>
       </table>
-      <p class="sub" style="margin:10px 0 0">10 年期每月少繳約 5,700 元，現金流輕鬆很多，但總利息多約 11–18 萬、利率通常也比國軍專案高。選哪個看目的：<b>省利息選國軍 7 年；壓低月付、留現金流選 10 年期</b>。以上皆為起始利率試算，實際以銀行審核為準。</p>
+      <p class="sub" style="margin:10px 0 0">10 年期每月少繳約 5,700–6,500 元，現金流輕鬆很多，但總利息多約 8–18 萬、利率通常也比國軍專案高。選哪個看目的：<b>省利息選國軍 7 年；壓低月付、留現金流選 10 年期</b>。以上皆為起始利率試算，實際以銀行審核為準。</p>
       <h3 style="margin:18px 0 6px">想要更長年限？替代管道</h3>
       <table>
         <thead><tr><th>管道</th><th>利率</th><th>年限特性</th></tr></thead>
@@ -338,7 +344,7 @@ td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight
       <li><b>申請前 3 個月保持乾淨</b><p>不要新增聯徵查詢、不要新辦信用卡或分期，信用卡分期會直接吃掉 187 萬額度。</p></li>
     </ol>
     <p class="sub" style="margin-top:12px">資料來源：國防部國軍輔導理財專案公告、各銀行公開方案，2026-12-30 查核；利率皆為「起」，試算不保證核貸。</p>
-    <button type="button" class="copybtn" id="applyMine" style="max-width:420px">把我的條件帶入下方試算器（年薪 102 萬・股票 1,000 萬）</button>
+    <button type="button" class="copybtn" id="applyMine" style="max-width:420px">把我的條件帶入下方試算器（年薪 102 萬・股票 1,000 萬・不含房子）</button>
   </section>
 
   <section id="no-pledge">
@@ -388,7 +394,7 @@ td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight
 
   <section id="calc">
     <h2>一、輸入你的條件，算最高額度</h2>
-    <p class="sub">金額單位都是「萬元」。先點一個範例看看，再改成你自己的數字；所有結果即時更新。</p>
+    <p class="sub">金額單位都是「萬元」。先點一個範例看看，再改成你自己的數字；所有結果即時更新。股息與房租在此先以「銀行全額認列」估算，若銀行認列打折，請先用第三區模擬算出認列後金額再填，結果才不會高估。</p>
     <div class="calc">
       <div class="card">
         <div class="presets" role="group" aria-label="範例情境">
@@ -454,8 +460,8 @@ td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight
         </fieldset>
       </div>
 
-      <div class="card results" aria-live="polite">
-        <div class="totalbox">
+      <div class="card results">
+        <div class="totalbox" aria-live="polite">
           <div class="lbl">新增資金合計上限（信貸＋房貸增貸空間）</div>
           <div class="amt big" id="totalNew">—</div>
           <div class="note">不含已貸出的房貸餘額，避免重複計算。實際核貸金額由銀行依信用、職業、負債比決定。</div>
@@ -480,7 +486,7 @@ td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight
         </div>
 
         <button type="button" class="copybtn" id="copyBtn">複製試算結果（貼給家人／業務討論）</button>
-        <p id="copyMsg" style="margin:8px 0 0;color:var(--teal);font-weight:700" role="status"></p>
+        <p id="copyMsg" style="margin:8px 0 0;color:var(--teal);font-weight:700;white-space:pre-line" role="status"></p>
       </div>
     </div>
   </section>
@@ -518,7 +524,7 @@ td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight
     <div class="gauges" id="gauges"></div>
 
     <h3 style="font-size:1.15rem;margin:26px 0 6px">時間軸：滾動 1／3／5／10 年後</h3>
-    <p class="sub">簡化模型：借到的錢全數投入股票資產，股息再投入；房貸每 <span id="refiCycleTxt">3</span> 年轉增貸補滿成數、信貸綁約期滿轉貸把已還本金借回。未計稅費、交易成本與核貸失敗，數字僅供比較情境。</p>
+    <p class="sub">簡化模型：借到的錢全數投入股票資產，股息再投入；房貸每 <span id="refiCycleTxt">3</span> 年轉增貸補滿成數、信貸綁約期滿轉貸把已還本金借回。未計稅費、交易成本與核貸失敗，也未扣利息與月付支出、生活費，未計薪資再投入，淨值偏樂觀，數字僅供比較情境。</p>
     <div class="years" id="yearCards"></div>
 
     <div class="compliance" style="margin-top:18px">
@@ -564,10 +570,10 @@ td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight
     <h2>四、各銀行借貸資訊比較</h2>
     <p class="sub">2026-12 公開資料，2026-12-30 查核；利率都是「起」，實際依個人條件浮動。群組經驗：<b>信貸優先找三大純網銀，次優先薪資轉帳銀行</b>；中國信託不要第一家丟（要嘛極好、要嘛極差，適合當第 2、3 家製造競爭）。實體銀行開辦費約 3,000–9,000 元，純網銀約 0–2,000 元。</p>
     <div class="tabs" role="tablist" aria-label="貸款類型">
-      <button type="button" role="tab" aria-selected="true" data-tab="credit">信用貸款</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="mortgage">房貸／理財型房貸</button>
+      <button type="button" role="tab" aria-selected="true" aria-controls="bankGrid" data-tab="credit">信用貸款</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="bankGrid" data-tab="mortgage">房貸／理財型房貸</button>
     </div>
-    <div class="bankgrid" id="bankGrid"></div>
+    <div class="bankgrid" id="bankGrid" role="tabpanel" aria-label="銀行方案列表"></div>
     <p class="sub" style="margin-top:14px">房貸通則（2026-12）：五大行平均利率約 2.31%，一般房貸公開最低約 2.5–2.98%；成數最高 8 成（部分 85 成），年限 20–40 年，寬限期最高 3 年。央行 2026-09 起第 2 戶成數放寬至 7 成但仍無寬限期；增貸受成數上限與資金用途切結限制。2026-12-17 央行升息半碼至 2.125%，機動利率貸款月付會跟著變。常見限制：年齡＋年限 ≤ 75、屋齡＋年限 &lt; 50。</p>
   </section>
 
@@ -577,7 +583,7 @@ td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight
     <ol class="steps">
       <li><b>理財型房貸（只還息不還本）</b><p>月付壓力最小、額度可循環動用；利率比一般房貸高（兆豐 2.55% 起、永豐 2.94% 起、富邦 3.25% 起）。額度比利率重要，先拿到錢再談降息。</p></li>
       <li><b>原屋轉增貸，2–3 年重複一次</b><p>房價漲、貸款餘額降，差額就是增貸空間；轉貸同時可重談寬限期（最高 3 年）。寬限到期前一個月先問原銀行能否續寬，手續費約 5,000 元起。</p></li>
-      <li><b>保單（現金價值認列／保單借款）</b><p>具現金價值的人壽保單可作為信貸認列方向；保單借款銀行通常看不到、不佔 22 倍，但仍要還利息，別當免費額度。</p></li>
+      <li><b>保單借款（不佔 22 倍、非收入認列）</b><p>具現金價值的人壽保單可辦保單借款，銀行通常看不到、不佔 22 倍，但它不是收入認列、不能墊高信貸分母；仍要還利息，別當免費額度。</p></li>
       <li><b>信用貸款</b><p>要有工作才好貸；上限＝平均月收入×22－現有無擔保餘額。純網銀優先、薪轉銀行次之，職業符合銀行專案（金融、高科技、國營、政府機關）條件更好。掛負責人通常只有 50–100 萬。</p></li>
       <li><b>保單借款（短天期周轉）</b><p>撥款快、不查聯徵，適合補時間差；但利率通常高於房貸信貸，不宜長期持有。</p></li>
       <li><b>股票質押（最後一步）</b><p>質押後股票在集保就看不到，會卡信貸／房貸認列——所以一定放最後。先辦完信貸房貸，再質押；維持率跌破 140% 可能被斷頭，借款成數抓 2–3 成較安全。</p></li>
@@ -613,7 +619,7 @@ td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight
 
 <div class="stickybar">
   <div class="inner">
-    <div><div class="lbl">新增資金合計上限</div><div class="amt" id="stickyTotal">—</div></div>
+    <div><div class="lbl">試算器新增資金合計上限</div><div class="amt" id="stickyTotal">—</div></div>
     <a href="#sop">看送件 SOP</a>
   </div>
 </div>
@@ -622,9 +628,16 @@ td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight
 var $ = function(id){ return document.getElementById(id); };
 function num(id){ var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
 function fmtWan(w){ // w in 萬
-  if (w >= 10000) return (w/10000).toFixed(2).replace(/\.?0+$/,'') + ' 億';
+  if (!isFinite(w)) return '—';
+  if (Math.abs(w) >= 9999.95) return (w/10000).toFixed(2).replace(/\.?0+$/,'') + ' 億';
   var r = Math.round(w*10)/10;
   return (r % 1 === 0 ? r.toLocaleString('zh-TW') : r.toFixed(1)) + ' 萬';
+}
+function secondSpace(appraisal, mortgageDebt, refiSpace, maxTerm, houseCounted){
+  // 二胎補到鑑價 85%：與轉增貸合計不得超過 85% 扣現有房貸，避免重複計算
+  if (appraisal <= 0 || maxTerm <= 0) return 0;
+  var to85 = Math.max(0, appraisal*0.85 - mortgageDebt);
+  return houseCounted ? Math.max(0, to85 - refiSpace) : to85;
 }
 function fmtYuan(y){ return Math.round(y).toLocaleString('zh-TW') + ' 元'; }
 function pmt(principalYuan, annualRatePct, years){
@@ -672,6 +685,8 @@ function calc(){
     + (creditDebt+cardDebt>0 ? '，扣現有無擔保 <span class="mono">'+fmtWan(creditDebt+cardDebt)+'</span>' : '')
     + ' → 上限 <span class="mono">'+fmtWan(creditMax)+'</span></p>';
   if (stock>0) html += '<p><span class="tag old">舊制失效</span> 股票市值 '+fmtWan(stock)+' 以舊制認列 12% 約可多認年收 '+fmtWan(oldStock)+'，<b>2026 新規計入 0</b>。</p>';
+  if (dividend+rent>0) html += '<p>注意：股息與房租在此以<b>全額認列</b>估算；銀行認列打折時，實際上限會比這裡低（見第三區模擬）。</p>';
+  if (creditMax>1000) html += '<p><b>提醒</b>：DBR 算出的額度超過單一信貸方案天花板（多在 500–1,000 萬），超過部分實務上借不到，合計請自行封頂。</p>';
   html += '<p><b>房貸三限制</b>：成數額度 <span class="mono">'+fmtWan(ltvAmt)+'</span>；年齡可貸 <span class="mono">'+ageTerm+' 年</span>（年齡+年限≤75）；屋齡可貸 <span class="mono">'+houseTerm+' 年</span>（屋齡+年限&lt;50）→ 最長 <span class="mono">'+maxTerm+' 年</span>'
     + (maxTerm===0 ? '，<b>年限為 0，房貸恐無法承作</b>' : '')
     + '；扣現有房貸 '+fmtWan(mortgageDebt)+' → 增貸空間 <span class="mono">'+fmtWan(refiSpace)+'</span></p>';
@@ -685,10 +700,12 @@ function calc(){
     ['信貸 '+fmtWan(creditMax)+'・10 年本息（'+creditRate+'%）', pmt(creditYuan, creditRate, 10)],
     ['增貸 '+fmtWan(refiSpace)+'・'+(term30||'—')+' 年本息（'+mortgageRate+'%）'+(maxTerm<30&&maxTerm>0?'（年限不足 30 年）':''), pmt(refiYuan, mortgageRate, term30)],
     ['增貸 '+fmtWan(refiSpace)+'・理財型只還息（'+wealthRate+'%）', refiYuan*wealthRate/100/12],
-    ['寬限期只還息（一般房貸 '+mortgageRate+'%，寬限後跳升）', refiYuan*mortgageRate/100/12]
+    ltv>=0.8
+      ? ['寬限期只還息（一般房貸 '+mortgageRate+'%，寬限後跳升）', refiYuan*mortgageRate/100/12]
+      : ['寬限期只還息（第 2 戶以上無寬限期）', null]
   ];
   $('payTable').innerHTML = rows.map(function(r){
-    return '<tr><td>'+r[0]+'</td><td class="num">'+fmtYuan(r[1])+'</td></tr>';
+    return '<tr><td>'+r[0]+'</td><td class="num">'+(r[1]===null?'不適用':fmtYuan(r[1]))+'</td></tr>';
   }).join('');
 
   // 負債收支比（新增）
@@ -712,7 +729,7 @@ function calc(){
     + '認列年收 '+fmtWan(annualIncome)+'（薪資'+fmtWan(salary)+'＋股息'+fmtWan(dividend)+'＋房租'+fmtWan(rent)+'）\n'
     + '信貸上限（DBR22）'+fmtWan(creditMax)+'；房貸總額度上限 '+fmtWan(mortgageMax)+'，增貸空間 '+fmtWan(refiSpace)+'\n'
     + '新增資金合計 '+fmtWan(totalNew)+'\n'
-    + rows.map(function(r){ return r[0]+'：月付 '+fmtYuan(r[1]); }).join('\n')
+    + rows.map(function(r){ return r[0]+'：月付 '+(r[1]===null?'不適用':fmtYuan(r[1])); }).join('\n')
     + '\n試算性質，以銀行審核為準，不保證核貸。';
 }
 
@@ -733,9 +750,18 @@ document.querySelectorAll('[data-preset]').forEach(function(btn){
 
 $('copyBtn').addEventListener('click', function(){
   var done = function(){ $('copyMsg').textContent = '已複製，貼到 LINE 就能討論。'; };
+  var fallback = function(){
+    var ta = document.createElement('textarea');
+    ta.value = lastSummary; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta);
+    if (ok) done(); else $('copyMsg').textContent = '複製失敗，請長按下方文字手動複製：\n' + lastSummary;
+  };
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(lastSummary).then(done, function(){ $('copyMsg').textContent = lastSummary; });
-  } else { $('copyMsg').textContent = lastSummary; }
+    navigator.clipboard.writeText(lastSummary).then(done, fallback);
+  } else { fallback(); }
 });
 
 /* 銀行比較 */
@@ -757,7 +783,9 @@ var banks = {
   ]
 };
 function renderBanks(key){
-  $('bankGrid').innerHTML = banks[key].map(function(b){
+  var list = banks[key].slice();
+  if (key==='credit') list.sort(function(a,b){ return parseFloat(a.rate)-parseFloat(b.rate); });
+  $('bankGrid').innerHTML = list.map(function(b){
     return '<article class="bank"><h3>'+b.name+' <span class="tag">'+b.tag+'</span></h3>'
       + '<div class="rate">'+b.rate+' <small>2026-12 公開資料</small></div><dl>'
       + b.rows.map(function(r){ return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'; }).join('')
@@ -805,7 +833,7 @@ var sliderDefs = [
   {id:'gStock', label:'股價年漲幅', min:-5, max:12, step:0.5, val:6, unit:'%'},
   {id:'divYield', label:'股息殖利率（投入資產）', min:0, max:8, step:0.5, val:4, unit:'%'},
   {id:'rateDelta', label:'利率升降（所有管道）', min:-1, max:3, step:0.25, val:0, unit:'%'},
-  {id:'pledgePct', label:'股票質押成數', min:30, max:70, step:5, val:50, unit:'%'},
+  {id:'pledgePct', label:'股票質押成數', min:30, max:60, step:5, val:50, unit:'%'},
   {id:'pledgeRounds', label:'質押滾動輪數', min:1, max:4, step:1, val:3, unit:'輪'},
   {id:'refiCycle', label:'房貸轉增貸週期', min:2, max:3, step:1, val:3, unit:'年'},
   {id:'creditCycle', label:'信貸轉貸週期（綁約）', min:1, max:3, step:1, val:1, unit:'年'}
@@ -849,7 +877,9 @@ window.renderRoll = function(){
   var pledgeBorrow = 0, layer = BASE.stock;
   for (var i=0;i<rounds;i++){ layer = layer*p; pledgeBorrow += layer; }
   var pledgeCollateral = BASE.stock + pledgeBorrow;
-  var secondAmt = Math.max(0, BASE.appraisal*0.85 - BASE.mortgageMax);
+  var houseOn = chOn('wealth') || chOn('refi');
+  var secondAmt = secondSpace(BASE.appraisal, BASE.mortgageDebt, BASE.refiSpace, BASE.maxTerm, houseOn);
+  var revolvingAmt = chOn('credit') ? 0 : BASE.creditMax;
 
   var channels = [
     {id:'wealth', name:'理財型房貸循環動用', rate:BASE.wealthRate+d, amt:BASE.refiSpace, pay:'interest',
@@ -863,9 +893,9 @@ window.renderRoll = function(){
     {id:'policy', name:'保單借款', rate:num('policyRate')+d, amt:policyValue*0.8, pay:'interest',
      note:'以現金價值 8 成估算（依保單條款）；不佔 DBR 22 倍'},
     {id:'second', name:'二胎房貸（備用高利）', rate:num('secondRate')+d, amt:secondAmt, pay:'amort', payYears:10,
-     note:'理論補到鑑價 85%；總成數超過央行管制上限時不可行，費用高'},
-    {id:'revolving', name:'循環信貸（備用）', rate:num('secondRate')+d, amt:0, pay:'interest',
-     note:'與信貸共用 DBR 22 倍，信貸貸滿後額外額度為 0'}
+     note:'理論補到鑑價 85%（與轉增貸合計不重複計）；總成數超過央行管制上限時不可行，費用高'},
+    {id:'revolving', name:'循環信貸（備用）', rate:num('secondRate')+d, amt:revolvingAmt, pay:'interest',
+     note: chOn('credit') ? '與信貸共用 DBR 22 倍，信貸貸滿後額外額度為 0' : '信貸未開啟時，改用 DBR 22 倍空間動用循環信貸（只繳息）'}
   ];
   channels.forEach(function(c){
     c.on = c.id==='revolving' ? chOn('second') : chOn(c.id);
@@ -896,8 +926,10 @@ window.renderRoll = function(){
   var monthlyUp2 = channels.reduce(function(s,c){ return s+monthlyFor(c,2); },0);
 
   $('rollTotal').textContent = fmtWan(total);
+  var secondCh = channels.filter(function(x){return x.id==='second';})[0];
   $('rollTotalNote').textContent = '加權平均利率 '+wavg.toFixed(2)+'%・每月總還款約 '+fmtYuan(monthly)
-    +'（信貸 7 年本息、房貸本息、質押／保單／理財型只還息估算）';
+    +'（信貸 7 年本息、房貸本息、質押／保單／理財型只還息估算）'
+    + (secondCh && secondCh.countAmt>0 ? '；合計含備用高利二胎 '+fmtWan(secondCh.countAmt)+'，成數管制下可能不可行' : '');
 
   var monthlyIncomeYuan = (BASE.salary+BASE.dividend+BASE.rent)/12*10000;
   var addedDiv = total*10000*sval('divYield')/100/12;
@@ -912,37 +944,50 @@ window.renderRoll = function(){
   var breakEvenYield = total>0 ? Math.max(0,(monthly*12-(BASE.salary+BASE.dividend+BASE.rent)*10000)/(total*10000)*100) : 0;
 
   function gauge(lbl,val,note,cls){ return '<div class="gauge '+(cls||'')+'"><div class="lbl">'+lbl+'</div><div class="val">'+val+'</div><div class="note">'+note+'</div></div>'; }
+  var pledgeActive = chOn('pledge') && pledgeBorrow>0;
   $('gauges').innerHTML =
-    gauge('現金流覆蓋率', coverage.toFixed(0)+'%', '（薪資＋股息＋房租＋新增股息）÷每月總還款；<100% 要動用本金', coverage>=120?'ok':coverage>=100?'warn':'bad')
-    + gauge('槓桿倍數', leverage?leverage.toFixed(2)+' 倍':'—', '總資產 '+fmtWan(totalAssets)+'／淨值 '+fmtWan(equity), leverage<=2?'ok':leverage<=3?'warn':'bad')
-    + gauge('質押維持率', pledgeBorrow>0?maint.toFixed(0)+'%':'—', '跌 30% → '+maint30.toFixed(0)+'%；跌 50% → '+maint50.toFixed(0)+'%（140% 警戒）', maint50>=140?'ok':maint30>=140?'warn':'bad')
+    gauge('現金流覆蓋率', monthly>0?coverage.toFixed(0)+'%':'—', monthly>0?'（薪資＋股息＋房租＋新增股息）÷每月總還款；<100% 要動用本金':'沒有開啟的管道月付', monthly===0?'':coverage>=120?'ok':coverage>=100?'warn':'bad')
+    + gauge('槓桿倍數', leverage?leverage.toFixed(2)+' 倍':'—', '總資產 '+fmtWan(totalAssets)+'／淨值 '+fmtWan(equity), equity<=0?'bad':leverage<=2?'ok':leverage<=3?'warn':'bad')
+    + gauge('質押維持率', pledgeActive?maint.toFixed(0)+'%':'—', pledgeActive?'跌 30% → '+maint30.toFixed(0)+'%；跌 50% → '+maint50.toFixed(0)+'%（140% 警戒）':'質押未開啟或無股票市值', !pledgeActive?'':maint50>=140?'ok':maint30>=140?'warn':'bad')
     + gauge('利率 +1% 月付', fmtYuan(monthlyUp1), '比現在多 '+fmtYuan(monthlyUp1-monthly)+'／月', 'warn')
     + gauge('利率 +2% 月付', fmtYuan(monthlyUp2), '比現在多 '+fmtYuan(monthlyUp2-monthly)+'／月', 'bad')
-    + gauge('股價 -50% 淨值', fmtWan(equityCrash), '股票與借入投入資產腰斬後；現金流斷裂點：投入資產殖利率需 ≥ '+breakEvenYield.toFixed(1)+'% 才夠付月付', equityCrash>0?'warn':'bad');
+    + gauge('股價 -50% 淨值', fmtWan(equityCrash), '股票與借入投入資產腰斬後' + (total>0?'；現金流斷裂點：投入資產殖利率需 ≥ '+breakEvenYield.toFixed(1)+'% 才夠付月付':''), equityCrash>0?'warn':'bad');
 
   /* 時間軸模擬 */
   var gH=sval('gHouse')/100, gS=sval('gStock')/100, yld=sval('divYield')/100;
-  var house=BASE.appraisal, eqAssets=BASE.stock+total, mortBal=BASE.mortgageDebt+(houseCh?houseCh.countAmt:0);
+  var house=BASE.appraisal, eqAssets=BASE.stock+total;
+  var mortExist=BASE.mortgageDebt, houseNewBal=houseCh?houseCh.countAmt:0;
+  var houseNewWealth = !!(houseCh && houseCh.id==='wealth');
   var creditBal=BASE.creditDebt+(chOn('credit')?BASE.creditMax:0);
-  var otherBal=BASE.cardDebt+(chOn('policy')?policyValue*0.8:0)+(chOn('pledge')?pledgeBorrow:0)+(chOn('second')?secondAmt:0);
+  var secondBal=chOn('second')?secondAmt:0;
+  var otherBal=BASE.cardDebt+(chOn('policy')?policyValue*0.8:0)+(chOn('pledge')?pledgeBorrow:0)+(chOn('second')?revolvingAmt:0);
   var creditCap=BASE.creditDebt+BASE.creditMax;
   var snaps={};
   function snap(yr){
-    var assets=house+eqAssets+policyValue, debt=mortBal+creditBal+otherBal;
+    var assets=house+eqAssets+policyValue, debt=mortExist+houseNewBal+creditBal+secondBal+otherBal;
     snaps[yr]={assets:assets,debt:debt,nw:assets-debt};
   }
   snap(0);
   for (var yr=1; yr<=10; yr++){
     house*=1+gH; eqAssets*=1+gS+yld;
     // 本金攤還（概算：年付額-利息）
-    var mortPay=pmt(mortBal*10000,BASE.mortgageRate+d,30)*12/10000;
-    mortBal=Math.max(0,mortBal-Math.max(0,mortPay-mortBal*(BASE.mortgageRate+d)/100));
+    var mortPay=pmt(mortExist*10000,BASE.mortgageRate+d,30)*12/10000;
+    mortExist=Math.max(0,mortExist-Math.max(0,mortPay-mortExist*(BASE.mortgageRate+d)/100));
+    if (houseNewBal>0 && !houseNewWealth){
+      var hnPay=pmt(houseNewBal*10000,BASE.mortgageRate+d,Math.min(30,BASE.maxTerm)||30)*12/10000;
+      houseNewBal=Math.max(0,houseNewBal-Math.max(0,hnPay-houseNewBal*(BASE.mortgageRate+d)/100));
+    }
     var credPay=pmt(creditBal*10000,BASE.creditRate+d,7)*12/10000;
     creditBal=Math.max(0,creditBal-Math.max(0,credPay-creditBal*(BASE.creditRate+d)/100));
+    if (secondBal>0){
+      var secRate=num('secondRate')+d;
+      var secPay=pmt(secondBal*10000,secRate,10)*12/10000;
+      secondBal=Math.max(0,secondBal-Math.max(0,secPay-secondBal*secRate/100));
+    }
     // 滾動補滿
     if (chOn('refi')||chOn('wealth')){
       if (yr%sval('refiCycle')===0){
-        var top=Math.max(0,BASE.ltv*house-mortBal); mortBal+=top; eqAssets+=top;
+        var top=Math.max(0,BASE.ltv*house-(mortExist+houseNewBal)); houseNewBal+=top; eqAssets+=top;
       }
     }
     if (chOn('credit') && yr%sval('creditCycle')===0){
@@ -977,7 +1022,7 @@ var incomeDefs = [
 $('incomeSim').innerHTML = incomeDefs.map(function(s){
   return '<div class="income-row"><div class="top">'
     + '<label><input type="checkbox" id="'+s.id+'On" checked>'+s.label+'</label>'
-    + '<span class="inputrow amtin"><input id="'+s.id+'Amt" type="number" inputmode="decimal" min="0" value="'+s.amt+'"><span>萬/年</span></span>'
+    + '<span class="inputrow amtin"><input id="'+s.id+'Amt" type="number" inputmode="decimal" min="0" aria-label="'+s.label+'金額（萬元／年）" value="'+s.amt+'"><span>萬/年</span></span>'
     + '<span class="contrib" id="'+s.id+'Contrib"></span></div>'
     + '<label class="rate" for="'+s.id+'Rate">認列率 <output id="'+s.id+'RateOut"></output>・'+s.note+'</label>'
     + '<input type="range" id="'+s.id+'Rate" min="0" max="100" step="10" value="'+s.rate+'"></div>';
@@ -1006,10 +1051,10 @@ window.renderBreak = function(){
     + '<p>與第一區試算（'+fmtWan(BASE.creditMax)+'）相比：<b>'+(diff>=0?'多 ':'少 ')+fmtWan(Math.abs(diff))+'</b>。分母每多認列年收 12 萬，22 倍額度就多 22 萬——這是唯一合法的信貸放大槓桿。</p>';
 
   var policyValue = num('policyValue'), carValue = num('carValue');
-  var secondAmt = Math.max(0, BASE.appraisal*0.85 - BASE.mortgageMax);
+  var secondAmt = secondSpace(BASE.appraisal, BASE.mortgageDebt, BASE.refiSpace, BASE.maxTerm, true);
   $('securedList').innerHTML =
     channelCard('房貸增貸／理財型房貸','有擔保・不計入','secured', fmtWan(BASE.refiSpace), '上限＝鑑價×成數－現有房貸；受央行成數管制與用途切結')
-    + channelCard('二胎房貸','有擔保・不計入','secured', fmtWan(secondAmt), '理論補到鑑價 85%；總成數超過管制上限時不可行，利率費用高')
+    + channelCard('二胎房貸','有擔保・不計入','secured', fmtWan(secondAmt), '理論補到鑑價 85%（已扣增貸空間，不重複計）；總成數超過管制上限時不可行，利率費用高')
     + channelCard('股票質押','有擔保・不計入','secured', fmtWan(BASE.stock*0.5), '以市值 5 成一輪估算；滾動多輪見第二區，維持率 140% 警戒')
     + channelCard('保單借款','有擔保・不計入','secured', fmtWan(policyValue*0.8), '以現金價值 8 成估算，依保單條款；不佔 22 倍')
     + channelCard('車貸','有擔保・不計入','secured', carValue>0?fmtWan(carValue):'填估值', '上限以車輛鑑估值為準（理論值，實際成數依銀行）；部分擔保只計超過鑑估值的部分');
@@ -1047,6 +1092,7 @@ function milSecond(){
     ? '<p>填入房屋鑑價與一胎餘額，這裡會算二胎空間；沒房子或不確定鑑價就先跳過，787 萬合計不含房子。</p>'
     : '<p>鑑價 <span class="mono">'+fmtWan(appraisal)+'</span> × '+Math.round(ltv*100)+'% ＝ <span class="mono">'+fmtWan(appraisal*ltv)+'</span>，扣一胎最高設定 <span class="mono">'+fmtWan(setting)+'</span>（餘額 '+fmtWan(first)+' × 1.2）→ 二胎空間約 <span class="mono">'+fmtWan(space)+'</span>'
       + (space>600 ? '（銀行二胎額度上限多在 150–600 萬，實際以方案上限為準）' : '')
+      + (first<=0 ? '（一胎餘額為 0，這比較像一胎／增貸空間，不是二胎）' : '')
       + '</p><p>加上信貸＋質押保守合計 687 萬，總額約 <span class="mono">'+fmtWan(687+Math.min(space,600))+'</span>；試算性質，以銀行鑑價與審核為準。</p>';
 }
 ['milAppraisal','milFirst','milLtv'].forEach(function(id){
@@ -1057,8 +1103,11 @@ milSecond();
 $('applyMine').addEventListener('click', function(){
   $('salary').value = 102; $('dividend').value = 0; $('rent').value = 0;
   $('stock').value = 1000; $('creditDebt').value = 0; $('cardDebt').value = 0;
-  calc();
-  document.getElementById('calc').scrollIntoView({behavior:'smooth'});
+  $('appraisal').value = 0; $('mortgageDebt').value = 0; $('creditRate').value = 2.121;
+  $('npSalary').value = 8.5; $('npDividend').value = 40;
+  calc(); npCalc();
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('calc').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
 });
 
 /* ===== 不質押：股利認列試算 ===== */
@@ -1079,6 +1128,19 @@ function npCalc(){
   $(id).addEventListener('change', npCalc);
 });
 npCalc();
+
+/* 輸入防呆：離開欄位時把負數／超範圍值拉回合理範圍，避免顯示與計算不一致 */
+document.querySelectorAll('input[type=number]').forEach(function(inp){
+  inp.addEventListener('change', function(){
+    var v = parseFloat(inp.value);
+    if (!isFinite(v)) return;
+    var lo = inp.min !== '' ? parseFloat(inp.min) : 0;
+    var hi = inp.max !== '' ? parseFloat(inp.max) : (/Rate$/.test(inp.id) ? 20 : Infinity);
+    var clamped = Math.min(hi, Math.max(lo, v));
+    if (clamped !== v) inp.value = clamped;
+    calc(); milSecond(); npCalc();
+  });
+});
 
 calc();
 </script>
