@@ -1,4 +1,23 @@
 <!doctype html>
+<!--
+  ===== 程式碼地圖（改程式前先看這裡）=====
+  維護規則（照回測網站分區塊方法）：每個區塊 300 行以下、中文註解；
+  任何區塊接近 300 行先拆新區塊，不要往舊區塊塞。改功能先找對應區塊，只動那一塊。
+  全檔約 1477 行。區塊清單（行數為 2026-12-30 重構時實測）：
+  樣式：C1 樣式：色彩變數、版面、試算器與結果卡（82行）；C2 樣式：銀行卡、收入模擬、步驟、SOP、風險卡（55行）；C3 樣式：滑桿開關、滾動管道、儀表、流程引導、提示與列印（69行）
+  頁面：H1 頁首警示、目錄、六步流程引導（35行）；H2 軍人專屬試算（二胎、國軍搭配、帶入條件）（163行）；H3 不質押：股利認列試算（46行）；H4 額度試算器：輸入欄位與結果卡（107行）
+        H5 滾動式最大化模擬器（50行）；H6 22 倍突破口：收入認列模擬（27行）；H7 銀行比較（分頁切換）（12行）；H8 攻略順序、送件 SOP、風險、頁尾、底部固定列（49行）
+  程式：J1 共用工具：提示、數字清理、金額格式、月付公式（34行）；J2 主試算：DBR 22 倍、房貸三限制、月付、紅線預警（107行）；J3 範例情境、複製結果、銀行比較、SOP 勾選（100行）；J4 滾動模擬器：滑桿、管道開關、窮盡清單、儀表、時間軸（221行）
+        J5 22 倍突破口：收入認列模擬、不卡 22 倍管道清單（70行）；J6 軍人二胎空間、帶入條件、不質押股利、國軍搭配試算（79行）；J7 輸入防呆、必填檢查、狀態保存、一鍵重置、啟動（129行）
+  常改位置：新增/改銀行方案→J3 的 banks；改信貸房貸公式→J2 的 calc；
+  改滾動管道→J4 的 channels；改 SOP 步驟→J3 的 sopItems；
+  改軍人數字→H2 靜態文字＋J6；改輸入欄位→H4，記得 J7 保存會自動涵蓋有 id 的欄位。
+  資料流：J2 calc 算出 BASE → J4 滾動與 J5 突破口共用；J6 三個小試算各自獨立；
+  J7 統一防呆（全形數字、極端值）與保存，新增欄位不用另外接線。
+  按鈕驗收標準：每個按鈕/開關/滑桿操作後，畫面必須有看得見的變化
+  （數字變、提示跳出、狀態變色）；共用額度開關提示依另一管道實際狀態與操作前後合計差額產生，
+  差額非 0 絕不宣稱「合計不變」，另一條未開啟時必須顯示新合計。
+-->
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
@@ -12,6 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
+/* ===== 區塊 C1｜樣式：色彩變數、版面、試算器與結果卡 ===== */
 :root{
   --bg:#eef2f5; --surface:#ffffff; --surface2:#e7edf1; --ink:#14202b; --muted:#5b6b78;
   --line:#d3dde4; --navy:#0e2a3f; --teal:#0b7a6e; --teal-soft:#dff2ee; --amber:#b45309; --amber-soft:#fdf0dc;
@@ -43,6 +63,7 @@ button{cursor:pointer}
 nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
 nav.toc a{display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;border-radius:999px;background:var(--surface);
   border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:.92rem}
+@media(max-width:520px){.hero{padding:22px 0 18px}.hero .meta{margin-top:10px}.alert{margin-top:12px;padding:12px 14px}nav.toc{margin-top:12px}}
 section{margin:30px 0}
 h2{font-size:1.45rem;font-weight:900;margin:0 0 6px}
 .sub{color:var(--muted);margin:0 0 16px;max-width:46em}
@@ -93,6 +114,7 @@ td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight
 .bar i{display:block;height:100%;background:currentColor;border-radius:999px;transition:width .3s}
 .copybtn{width:100%;min-height:50px;margin-top:14px;border:0;border-radius:14px;background:var(--teal);color:#fff;font-weight:900;font-size:1rem}
 @media(prefers-color-scheme:dark){.copybtn{color:#06231f}}
+/* ===== 區塊 C2｜樣式：銀行卡、收入模擬、步驟、SOP、風險卡 ===== */
 .tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .tabs button{min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-weight:800}
 .tabs button[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -147,6 +169,7 @@ td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight
 .stickybar .amt{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.25rem;line-height:1.15}
 .stickybar a{color:#fff;font-weight:900;text-decoration:none;border:1.5px solid rgba(255,255,255,.5);
   border-radius:999px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+/* ===== 區塊 C3｜樣式：滑桿開關、滾動管道、儀表、流程引導、提示與列印 ===== */
 .sliders{display:grid;grid-template-columns:1fr;gap:14px}
 @media(min-width:760px){.sliders{grid-template-columns:1fr 1fr}}
 .slider label{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.92rem;gap:10px}
@@ -187,14 +210,40 @@ td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-weight
 section{scroll-margin-top:16px}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
-@media print{body{padding-bottom:0}.stickybar,nav.toc,.presets,.toggles,.copybtn,.tabs{display:none!important}.card,.bank,.channel,.steps li{box-shadow:none}section{break-inside:avoid}}
+.flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 4px}
+@media(min-width:760px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.flow a{display:block;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;color:var(--ink);text-decoration:none}
+.flow a:active{border-color:var(--teal);background:var(--teal-soft)}
+.flow .n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-weight:900;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;margin-bottom:6px}
+.flow b{display:block}
+.flow span{color:var(--muted);font-size:.87rem}
+.redline{border-radius:14px;padding:14px 16px;margin-top:12px;font-weight:800;border:1.5px solid}
+.redline.ok{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+.redline.warn{background:var(--amber-soft);color:var(--amber);border-color:var(--gold)}
+.redline.bad{background:var(--red-soft);color:var(--red);border-color:var(--red)}
+.redline small{display:block;font-weight:400;color:var(--ink);margin-top:2px}
+.btnrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btnrow .copybtn{flex:1;margin-top:0;min-width:160px}
+.resetbtn{min-height:50px;padding:0 20px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font-weight:900}
+.copybtn:disabled{opacity:.55;cursor:wait}
+.presets button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.inputrow.invalid{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+.field .err{display:none;color:var(--red);font-size:.82rem;font-weight:800;margin-top:3px}
+.field .err.show{display:block}
+#toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:40;
+  background:var(--navy);color:#fff;font-weight:800;padding:12px 20px;border-radius:18px;box-shadow:var(--shadow);width:max-content;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes flash{0%{box-shadow:0 0 0 4px var(--gold)}100%{box-shadow:var(--shadow)}}
+.flash{animation:flash 1.2s ease-out}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}.flash{animation:none}}
+@media print{body{padding-bottom:0}.stickybar,nav.toc,.presets,.toggles,.copybtn,.tabs,.flow,.btnrow,#toast{display:none!important}.card,.bank,.channel,.steps li{box-shadow:none}section{break-inside:avoid}}
 </style>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0d47a1">
-<link rel="icon" href="icon-192.png">
 </head>
 <body>
 
+<!-- ===== 區塊 H1｜頁首警示、目錄、六步流程引導 ===== -->
 <header class="hero">
   <div class="wrap">
     <h1>信貸＋房貸<br>最高能貸多少？</h1>
@@ -216,7 +265,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
     <a href="#military">軍人專屬試算</a><a href="#no-pledge">不質押怎麼辦</a><a href="#calc">額度試算</a><a href="#roll">滾動最大化</a><a href="#dbr">22 倍突破口</a><a href="#banks">銀行比較</a><a href="#order">攻略順序</a><a href="#sop">送件 SOP</a><a href="#risk">風險提醒</a>
   </nav>
 
-  <section id="military">
+  <section aria-label="怎麼用最好" style="margin:18px 0 6px">
+    <h2>怎麼用最好：照這 6 步走</h2>
+    <p class="sub" style="margin-bottom:4px">每一步點下去就跳到對應區塊。輸入的數字和勾選會存在這台裝置，重新整理不會消失；想重來按試算器旁的「一鍵重置」。</p>
+    <div class="flow">
+      <a href="#military"><span class="n">1</span><b>帶入我的條件</b><span>軍人專屬區按「把我的條件帶入試算器」，年薪與股票自動填好</span></a>
+      <a href="#calc"><span class="n">2</span><b>看最高額度</b><span>信貸 22 倍＋增貸空間與月付，還有紅線預警</span></a>
+      <a href="#no-pledge"><span class="n">3</span><b>股息認列試算</b><span>不質押也能墊高額度：拉認列率看新上限</span></a>
+      <a href="#banks"><span class="n">4</span><b>挑軍公教友善銀行</b><span>先國軍專案，再比一般信貸利率與年限</span></a>
+      <a href="#roll"><span class="n">5</span><b>滾動／二胎模擬</b><span>想再擠額度前，先看槓桿與維持率警戒</span></a>
+      <a href="#sop"><span class="n">6</span><b>照 SOP 申貸順序</b><span>送件前 3 個月開始照著勾，不要亂序丟件</span></a>
+    </div>
+  </section>
+
+  <!-- ===== 區塊 H2｜軍人專屬試算（二胎、國軍搭配、帶入條件） ===== -->
+<section id="military">
     <h2>你的條件：軍人月薪 8.5 萬＋股票市值 1,000 萬，最多貸多少？</h2>
     <p class="sub">2026-12-30 查核，合法銀行管道。假設：目前<b>沒有其他無擔保負債</b>（信貸、信用卡分期），股票都是可質押標的；不含房子。所有數字為試算，實際額度、利率以銀行審核為準。<b>不想動質押、想把股票市值算進信貸額度？直接看下一區「不質押，股票能算進額度嗎」。</b></p>
 
@@ -336,6 +399,37 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       <div class="formula" id="milSecondResult" style="margin:14px 0 0"></div>
     </div>
 
+    <div class="card" style="margin-bottom:16px" id="milComboCard">
+      <h3 style="margin:0 0 6px">國軍專案＋一般信貸搭配試算</h3>
+      <p class="sub" style="margin-bottom:12px">國軍專案利率最低（2.121% 起）但合作金庫無保人最高 120 萬、期限最長 7 年（校級以上，尉級以下 5 年）且月付不超過月收 1/3；超過的部分用一般 10 年期信貸補，月付更低。兩筆合計仍卡 DBR 22 倍。利率取站內已查證的起始利率，實際以銀行審核為準。</p>
+      <div class="grid">
+        <div class="field"><label for="mcSalary">月薪</label>
+          <div class="inputrow"><input id="mcSalary" type="text" inputmode="decimal" value="8.5"><span>萬／月</span></div></div>
+        <div class="field"><label for="mcTotal">信貸總額（兩筆合計）</label>
+          <div class="inputrow"><input id="mcTotal" type="text" inputmode="decimal" value="187"><span>萬</span></div></div>
+        <div class="field"><label for="mcGeneral">一般信貸方案（10 年期）</label>
+          <div class="inputrow"><select id="mcGeneral">
+            <option value="2.32" selected>樂天貸 2.32% 起・120 期</option>
+            <option value="2.58">台新 Richart 2.58% 起・120 期</option>
+            <option value="2.72">將來銀行 2.72% 起・120 期</option>
+            <option value="3.28">凱基十年期 3.28% 起（軍人優惠待確認）</option>
+          </select></div></div>
+        <div class="field"><label for="mcYears">國軍專案期限</label>
+          <div class="inputrow"><select id="mcYears">
+            <option value="7" selected>7 年（校級以上）</option>
+            <option value="5">5 年（尉級以下）</option>
+          </select></div></div>
+      </div>
+      <div class="toggles" style="margin:12px 0 4px">
+        <label><input type="checkbox" id="mcGuarantor">有保證人（合庫上限 300 萬，仍卡 22 倍）</label>
+      </div>
+      <div class="slider">
+        <label for="mcMil">國軍專案借多少<output id="mcMilOut">120 萬</output></label>
+        <input type="range" id="mcMil" min="0" max="300" step="1" value="120">
+      </div>
+      <div class="formula" id="mcResult" style="margin:12px 0 0" aria-live="polite"></div>
+    </div>
+
     <h3 style="font-size:1.15rem;margin:0 0 10px">辦理順序建議</h3>
     <ol class="steps">
       <li><b>先辦國軍輔導理財專案信貸</b><p>利率最低（2.121% 起），經國軍財務單位送件；先把 187 萬額度鎖定。</p></li>
@@ -347,7 +441,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
     <button type="button" class="copybtn" id="applyMine" style="max-width:420px">把我的條件帶入下方試算器（年薪 102 萬・股票 1,000 萬・不含房子）</button>
   </section>
 
-  <section id="no-pledge">
+  <!-- ===== 區塊 H3｜不質押：股利認列試算 ===== -->
+<section id="no-pledge">
     <h2>不質押，股票市值能算進信貸額度嗎？</h2>
     <p class="sub">短答：<b>市值本身不行了，但股票每年配出來的股利可以。</b>以下以你的條件試算：月薪 8.5 萬、股票市值 1,000 萬、無其他無擔保負債。所有數字為試算，實際認列與額度以各銀行審核為準。</p>
 
@@ -392,7 +487,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
     </div>
   </section>
 
-  <section id="calc">
+  <!-- ===== 區塊 H4｜額度試算器：輸入欄位與結果卡 ===== -->
+<section id="calc">
     <h2>一、輸入你的條件，算最高額度</h2>
     <p class="sub">金額單位都是「萬元」。先點一個範例看看，再改成你自己的數字；所有結果即時更新。股息與房租在此先以「銀行全額認列」估算，若銀行認列打折，請先用第三區模擬算出認列後金額再填，結果才不會高估。</p>
     <div class="calc">
@@ -406,8 +502,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
         <fieldset>
           <legend>收入（信貸認列來源）</legend>
           <div class="grid">
-            <div class="field"><label for="salary">年薪含獎金</label>
-              <div class="inputrow"><input id="salary" type="number" inputmode="decimal" min="0" value="120"><span>萬／年</span></div></div>
+            <div class="field"><label for="salary">年薪含獎金（必填）</label>
+              <div class="inputrow" id="salaryRow"><input id="salary" type="number" inputmode="decimal" min="0" value="120"><span>萬／年</span></div>
+              <span class="err" id="salaryErr">請填年薪（含獎金），沒填算不出信貸額度。</span></div>
             <div class="field"><label for="dividend">年股息 <span class="hint">54C／71，ETF 配息多不認</span></label>
               <div class="inputrow"><input id="dividend" type="number" inputmode="decimal" min="0" value="30"><span>萬／年</span></div></div>
             <div class="field"><label for="rent">年房租收入 <span class="hint">需租約＋轉帳紀錄</span></label>
@@ -485,13 +582,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
           <small>以「信貸 7 年期月付＋增貸本息月付」佔認列月收入估算；各銀行負債收支比標準不同，僅供自我檢查現金流。</small>
         </div>
 
+        <div class="redline ok" id="redline" aria-live="polite"></div>
+
+        <div class="btnrow">
+          <button type="button" class="copybtn" id="calcBtn">立即計算</button>
+          <button type="button" class="resetbtn" id="resetBtn">一鍵重置</button>
+        </div>
         <button type="button" class="copybtn" id="copyBtn">複製試算結果（貼給家人／業務討論）</button>
         <p id="copyMsg" style="margin:8px 0 0;color:var(--teal);font-weight:700;white-space:pre-line" role="status"></p>
       </div>
     </div>
   </section>
 
-  <section id="roll">
+  <!-- ===== 區塊 H5｜滾動式最大化模擬器 ===== -->
+<section id="roll">
     <h2>二、滾動式最大化模擬器</h2>
     <p class="sub">不限銀行、不限次數：把每一條管道打開、拉動參數，即時算「還能再擠多少」、滾動後 1／3／5／10 年的資產負債變化。這是理論上限模擬，實際核貸受審核、成數管制與資金用途切結限制。</p>
 
@@ -540,7 +644,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
     </div>
   </section>
 
-  <section id="dbr">
+  <!-- ===== 區塊 H6｜22 倍突破口：收入認列模擬 ===== -->
+<section id="dbr">
     <h2>三、22 倍突破口：查證結論</h2>
     <p class="sub"><b>沒有銀行能合法公開突破 DBR 22 倍。</b>它是金管會對全體金融機構的線（函文用詞「不宜超過」），拆多家借、歸戶合計一樣卡；2026-12 新規再封股票／ETF 市值折算月收入。方案寫「最高 800 萬／1,000 萬」只是天花板——月收 1.1 萬的人，22 倍最多約 24.2 萬。合法突破口只有三類：有擔保不計入、依法排除項目、把平均月收入的分母做大。</p>
 
@@ -566,7 +671,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
     <div id="internalList"></div>
   </section>
 
-  <section id="banks">
+  <!-- ===== 區塊 H7｜銀行比較（分頁切換） ===== -->
+<section id="banks">
     <h2>四、各銀行借貸資訊比較</h2>
     <p class="sub">2026-12 公開資料，2026-12-30 查核；利率都是「起」，實際依個人條件浮動。群組經驗：<b>信貸優先找三大純網銀，次優先薪資轉帳銀行</b>；中國信託不要第一家丟（要嘛極好、要嘛極差，適合當第 2、3 家製造競爭）。實體銀行開辦費約 3,000–9,000 元，純網銀約 0–2,000 元。</p>
     <div class="tabs" role="tablist" aria-label="貸款類型">
@@ -577,7 +683,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
     <p class="sub" style="margin-top:14px">房貸通則（2026-12）：五大行平均利率約 2.31%，一般房貸公開最低約 2.5–2.98%；成數最高 8 成（部分 85 成），年限 20–40 年，寬限期最高 3 年。央行 2026-09 起第 2 戶成數放寬至 7 成但仍無寬限期；增貸受成數上限與資金用途切結限制。2026-12-17 央行升息半碼至 2.125%，機動利率貸款月付會跟著變。常見限制：年齡＋年限 ≤ 75、屋齡＋年限 &lt; 50。</p>
   </section>
 
-  <section id="order">
+  <!-- ===== 區塊 H8｜攻略順序、送件 SOP、風險、頁尾、底部固定列 ===== -->
+<section id="order">
     <h2>五、最高額度攻略順序</h2>
     <p class="sub">群組歸納的借貸優先序：先拿「只還息、年限長」的錢，最後才動股票質押。順序對了，額度才不會互相卡住。</p>
     <ol class="steps">
@@ -593,7 +700,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 
   <section id="sop">
     <h2>六、送件 SOP（照著勾）</h2>
-    <p class="sub">勾選只在這個頁面當下有效，重新整理會清空。</p>
+    <p class="sub">勾選會存在這台裝置，重新整理不會消失；換裝置要重新勾。</p>
     <p class="progress" id="sopProgress"></p>
     <ul class="sop" id="sopList"></ul>
   </section>
@@ -617,6 +724,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
   </footer>
 </main>
 
+<div id="toast" role="status" aria-live="polite"></div>
 <div class="stickybar">
   <div class="inner">
     <div><div class="lbl">試算器新增資金合計上限</div><div class="amt" id="stickyTotal">—</div></div>
@@ -625,7 +733,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 </div>
 
 <script>
+/* ===== 區塊 J1｜共用工具：提示、數字清理、金額格式、月付公式 ===== */
 var $ = function(id){ return document.getElementById(id); };
+/* 數字欄改文字型，才能接住全形數字並清理（鍵盤仍是數字鍵盤） */
+document.querySelectorAll('input[type=number]').forEach(function(inp){
+  inp.type = 'text'; inp.setAttribute('inputmode','decimal'); inp.setAttribute('autocomplete','off');
+});
+var toastTimer = null;
+function toast(msg){
+  var t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+}
+function flashEl(el){ if(!el) return; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
 function num(id){ var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
 function fmtWan(w){ // w in 萬
   if (!isFinite(w)) return '—';
@@ -647,6 +767,7 @@ function pmt(principalYuan, annualRatePct, years){
   return principalYuan * r / (1 - Math.pow(1+r, -n));
 }
 
+/* ===== 區塊 J2｜主試算：DBR 22 倍、房貸三限制、月付、紅線預警 ===== */
 var lastSummary = '';
 var BASE = null;
 
@@ -719,6 +840,26 @@ function calc(){
     : '新增月付佔月收約 '+dti.toFixed(0)+'%（月付 '+fmtYuan(newMonthly)+'／月收 '+fmtYuan(monthlyIncome*10000)+'）'
       + (dti<=35 ? '，現金流相對寬鬆。' : dti<=50 ? '，偏緊，保留緊急預備金再貸滿。' : '，過高，銀行可能砍額度，現金流也危險。');
 
+  /* 紅線預警：月付佔月收 1/3（國軍專案上限）與無擔保接近 DBR 22 倍 */
+  var rl = $('redline');
+  if (rl) {
+    var unsec = creditDebt + cardDebt;
+    var unsecRatio = dbrCap > 0 ? unsec/dbrCap : (unsec > 0 ? 1 : 0);
+    var dsr = monthlyIncome > 0 ? newMonthly/(monthlyIncome*10000) : 0;
+    var msgs = [];
+    if (monthlyIncome > 0 && dsr > 1/3) msgs.push('月付佔月收 '+(dsr*100).toFixed(0)+'% 已超過 1/3 紅線（國軍專案月付上限就是月收 1/3），銀行很可能砍額度，現金流也吃緊——拉長年限或少借一點。');
+    else if (monthlyIncome > 0 && dsr >= 0.30) msgs.push('月付佔月收 '+(dsr*100).toFixed(0)+'%，接近 1/3 紅線（國軍專案月付上限），再加借就會超線。');
+    if (unsecRatio >= 1) msgs.push('現有無擔保負債 '+fmtWan(unsec)+' 已達／超過 DBR 22 倍上限 '+fmtWan(dbrCap)+'，新的信貸與循環信貸都借不到，先清掉分期再送件。');
+    else if (unsecRatio >= 0.85) msgs.push('現有無擔保負債 '+fmtWan(unsec)+' 已用掉 22 倍額度的 '+(unsecRatio*100).toFixed(0)+'%，只剩 '+fmtWan(Math.max(0,dbrCap-unsec))+' 空間。');
+    if (msgs.length) {
+      rl.className = 'redline ' + ((dsr > 1/3 || unsecRatio >= 1) ? 'bad' : 'warn');
+      rl.innerHTML = '⚠ 紅線預警<small>' + msgs.join('<br>') + '</small>';
+    } else {
+      rl.className = 'redline ok';
+      rl.innerHTML = '紅線檢查通過<small>月付佔月收 '+(monthlyIncome>0?(dsr*100).toFixed(0):'—')+'%（紅線 33%）；無擔保負債用掉 22 倍額度 '+(unsecRatio*100).toFixed(0)+'%。</small>';
+    }
+  }
+
   BASE = {salary:salary, dividend:dividend, rent:rent, stock:stock, creditDebt:creditDebt, cardDebt:cardDebt,
     appraisal:appraisal, mortgageDebt:mortgageDebt, ltv:ltv, maxTerm:maxTerm, creditMax:creditMax,
     mortgageMax:mortgageMax, refiSpace:refiSpace, annualIncome:annualIncome,
@@ -733,23 +874,28 @@ function calc(){
     + '\n試算性質，以銀行審核為準，不保證核貸。';
 }
 
+/* ===== 區塊 J3｜範例情境、複製結果、銀行比較、SOP 勾選 ===== */
 var presets = {
   salary:   {salary:90,  dividend:0,  rent:0,  stock:100,  creditDebt:0,  cardDebt:5, appraisal:1200, mortgageDebt:0,   age:32, houseAge:5,  houseCount:'0.8'},
   house:    {salary:120, dividend:30, rent:0,  stock:1000, creditDebt:0,  cardDebt:0, appraisal:1800, mortgageDebt:900, age:42, houseAge:18, houseCount:'0.7'},
   dividend: {salary:80,  dividend:120,rent:36, stock:3000, creditDebt:100,cardDebt:0, appraisal:2500, mortgageDebt:600, age:50, houseAge:25, houseCount:'0.7'}
 };
 document.querySelectorAll('[data-preset]').forEach(function(btn){
+  btn.setAttribute('aria-pressed','false');
   btn.addEventListener('click', function(){
     var p = presets[btn.dataset.preset];
     Object.keys(p).forEach(function(k){ $(k).value = p[k]; });
-    calc();
+    document.querySelectorAll('[data-preset]').forEach(function(b){ b.setAttribute('aria-pressed', b===btn ? 'true' : 'false'); });
+    calc(); saveState();
+    toast('已套用「'+btn.textContent+'」範例，右邊結果已更新');
+    flashEl(document.querySelector('.results'));
   });
 });
 ['salary','dividend','rent','stock','creditDebt','cardDebt','appraisal','mortgageDebt','age','houseAge','houseCount','creditRate','mortgageRate','wealthRate']
   .forEach(function(id){ $(id).addEventListener('input', calc); $(id).addEventListener('change', calc); });
 
 $('copyBtn').addEventListener('click', function(){
-  var done = function(){ $('copyMsg').textContent = '已複製，貼到 LINE 就能討論。'; };
+  var done = function(){ $('copyMsg').textContent = '已複製，貼到 LINE 就能討論。'; toast('試算結果已複製'); };
   var fallback = function(){
     var ta = document.createElement('textarea');
     ta.value = lastSummary; ta.style.position='fixed'; ta.style.opacity='0';
@@ -796,7 +942,8 @@ document.querySelectorAll('[data-tab]').forEach(function(btn){
   btn.addEventListener('click', function(){
     document.querySelectorAll('[data-tab]').forEach(function(b){ b.setAttribute('aria-selected','false'); });
     btn.setAttribute('aria-selected','true');
-    renderBanks(btn.dataset.tab);
+    renderBanks(btn.dataset.tab); saveState();
+    toast('已切換到「'+btn.textContent+'」比較（依利率低到高）');
   });
 });
 renderBanks('credit');
@@ -816,7 +963,7 @@ var sopItems = [
   ['每年','綁約到期前評估轉增貸：重談寬限期、把還掉的本金貸回來；信貸可每年轉貸拉長年限。']
 ];
 $('sopList').innerHTML = sopItems.map(function(it,i){
-  return '<li><label><input type="checkbox" data-sop="'+i+'"><span class="when">'+it[0]+'</span><span class="txt">'+it[1]+'</span></label></li>';
+  return '<li><label><input type="checkbox" id="sop'+i+'" data-sop="'+i+'"><span class="when">'+it[0]+'</span><span class="txt">'+it[1]+'</span></label></li>';
 }).join('');
 function sopUpdate(){
   var boxes = document.querySelectorAll('[data-sop]');
@@ -827,7 +974,7 @@ function sopUpdate(){
 document.querySelectorAll('[data-sop]').forEach(function(b){ b.addEventListener('change', sopUpdate); });
 sopUpdate();
 
-/* ===== 滾動式最大化模擬器 ===== */
+/* ===== 區塊 J4｜滾動模擬器：滑桿、管道開關、窮盡清單、儀表、時間軸 ===== */
 var sliderDefs = [
   {id:'gHouse', label:'房價年漲幅', min:0, max:8, step:0.5, val:3, unit:'%'},
   {id:'gStock', label:'股價年漲幅', min:-5, max:12, step:0.5, val:6, unit:'%'},
@@ -920,6 +1067,7 @@ window.renderRoll = function(){
   }).join('');
 
   var total = channels.reduce(function(s,c){ return s+c.countAmt; },0);
+  lastRollTotal = total; /* 供開關提示比對操作前後合計，禁止寫死「合計不變」 */
   var wavg = total>0 ? channels.reduce(function(s,c){ return s+c.countAmt*c.rate; },0)/total : 0;
   var monthly = channels.reduce(function(s,c){ return s+monthlyFor(c,0); },0);
   var monthlyUp1 = channels.reduce(function(s,c){ return s+monthlyFor(c,1); },0);
@@ -1007,12 +1155,47 @@ window.renderRoll = function(){
   }).join('');
 };
 sliderDefs.forEach(function(s){ $('sl-'+s.id).addEventListener('input', renderRoll); });
-channelDefs.forEach(function(c){ $('ch-'+c.id).addEventListener('change', renderRoll); });
+/* 開關提示：依另一管道實際開關狀態＋操作前後合計差額產生，差額非 0 絕不宣稱不變 */
+var lastRollTotal = 0;
+function channelToast(c, on, before, after){
+  var diff = after - before, same = Math.abs(diff) < 0.01;
+  var totalTxt = same ? '合計不變（'+fmtWan(after)+'）'
+    : '合計'+(diff>0?'增加 ':'減少 ')+fmtWan(Math.abs(diff))+'，新合計 '+fmtWan(after);
+  var why = '';
+  if (c.id==='wealth' || c.id==='refi'){
+    var otherOn = chOn(c.id==='wealth' ? 'refi' : 'wealth');
+    var otherName = c.id==='wealth' ? '轉增貸' : '理財型房貸';
+    if (on && otherOn) why = '與'+otherName+'共用同一房屋額度，合計只計一次';
+    else if (on && chOn('second')) why = otherName+'未開啟；房屋額度與二胎不重複計（合計補到鑑價 85% 上限）';
+    else if (on) why = otherName+'未開啟，房屋額度開始計入';
+    else if (otherOn) why = '房屋額度改由'+otherName+'計算，共用額度只計一次';
+    else if (chOn('second')) why = otherName+'也未開啟；二胎補到鑑價 85%，房屋額度不再另計';
+    else why = otherName+'也未開啟，房屋額度不再計入';
+  } else if (c.id==='credit'){
+    if (on && chOn('second')) why = '與循環信貸共用 22 倍，循環信貸額外額度歸零';
+    else if (on) why = '循環信貸（備用）未開啟，22 倍空間開始計入';
+    else if (chOn('second')) why = '改由循環信貸動用同一筆 22 倍空間';
+    else why = '循環信貸（備用）未開啟，22 倍空間不再計入';
+  } else if (c.id==='second'){
+    if (on && chOn('credit')) why = '二胎開始計入；信貸已開啟，循環信貸額外額度為 0（共用 22 倍）';
+    else if (on) why = '二胎＋循環信貸開始計入（信貸未開啟，循環動用 22 倍空間）';
+    else if (chOn('credit')) why = '二胎不再計入；22 倍空間仍由信貸計';
+    else why = '二胎與循環信貸都不再計入（信貸未開啟，22 倍空間一併移除）';
+  }
+  toast(c.label+(on?' 已開啟':' 已關閉')+(why?'；'+why:'')+'，'+totalTxt);
+}
+channelDefs.forEach(function(c){
+  $('ch-'+c.id).addEventListener('change', function(){
+    var before = lastRollTotal;
+    renderRoll();
+    channelToast(c, $('ch-'+c.id).checked, before, lastRollTotal);
+  });
+});
 ['policyValue','policyRate','pledgeRate','secondRate'].forEach(function(id){
   $(id).addEventListener('input', renderRoll);
 });
 
-/* ===== 22 倍突破口 ===== */
+/* ===== 區塊 J5｜22 倍突破口：收入認列模擬、不卡 22 倍管道清單 ===== */
 var incomeDefs = [
   {id:'incSalary', label:'薪資（不含年終）', amt:100, rate:100, note:'薪轉／扣繳憑單認列，最穩定'},
   {id:'incBonus', label:'年終獎金／分紅', amt:20, rate:80, note:'攤 12 個月計入平均月收入，視銀行規範'},
@@ -1022,7 +1205,7 @@ var incomeDefs = [
 $('incomeSim').innerHTML = incomeDefs.map(function(s){
   return '<div class="income-row"><div class="top">'
     + '<label><input type="checkbox" id="'+s.id+'On" checked>'+s.label+'</label>'
-    + '<span class="inputrow amtin"><input id="'+s.id+'Amt" type="number" inputmode="decimal" min="0" aria-label="'+s.label+'金額（萬元／年）" value="'+s.amt+'"><span>萬/年</span></span>'
+    + '<span class="inputrow amtin"><input id="'+s.id+'Amt" type="text" inputmode="decimal" autocomplete="off" aria-label="'+s.label+'金額（萬元／年）" value="'+s.amt+'"><span>萬/年</span></span>'
     + '<span class="contrib" id="'+s.id+'Contrib"></span></div>'
     + '<label class="rate" for="'+s.id+'Rate">認列率 <output id="'+s.id+'RateOut"></output>・'+s.note+'</label>'
     + '<input type="range" id="'+s.id+'Rate" min="0" max="100" step="10" value="'+s.rate+'"></div>';
@@ -1082,7 +1265,7 @@ $('carValue').addEventListener('input', renderBreak);
 var _renderRoll = window.renderRoll;
 window.renderRoll = function(){ _renderRoll(); renderBreak(); };
 
-/* ===== 軍人專屬試算：二胎空間 ===== */
+/* ===== 區塊 J6｜軍人二胎空間、帶入條件、不質押股利、國軍搭配試算 ===== */
 function milSecond(){
   var appraisal = num('milAppraisal'), first = num('milFirst');
   var ltv = parseFloat($('milLtv').value);
@@ -1105,9 +1288,11 @@ $('applyMine').addEventListener('click', function(){
   $('stock').value = 1000; $('creditDebt').value = 0; $('cardDebt').value = 0;
   $('appraisal').value = 0; $('mortgageDebt').value = 0; $('creditRate').value = 2.121;
   $('npSalary').value = 8.5; $('npDividend').value = 40;
-  calc(); npCalc();
+  calc(); npCalc(); saveState();
+  toast('已帶入你的條件：年薪 102 萬・股票 1,000 萬・不含房子');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('calc').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+  flashEl(document.querySelector('.results'));
 });
 
 /* ===== 不質押：股利認列試算 ===== */
@@ -1129,21 +1314,166 @@ function npCalc(){
 });
 npCalc();
 
-/* 輸入防呆：離開欄位時把負數／超範圍值拉回合理範圍，避免顯示與計算不一致 */
-document.querySelectorAll('input[type=number]').forEach(function(inp){
+/* ===== 國軍專案＋一般信貸搭配試算 ===== */
+function milCombo(){
+  var salary = num('mcSalary'), total = num('mcTotal');
+  var genRate = parseFloat($('mcGeneral').value), years = parseFloat($('mcYears').value);
+  var guarantor = $('mcGuarantor').checked;
+  var dbrCap = salary*22, thirdCap = salary*10000/3;
+  var milCap = guarantor ? Math.min(300, dbrCap) : Math.min(120, dbrCap);
+  var mil = Math.min(num('mcMil'), milCap, total);
+  if (parseFloat($('mcMil').value) !== mil) $('mcMil').value = mil;
+  $('mcMilOut').textContent = fmtWan(mil);
+  var gen = Math.max(0, total - mil);
+  var milPay = pmt(mil*10000, 2.121, years);
+  var genPay = pmt(gen*10000, genRate, 10);
+  var allMilPay = pmt(Math.min(total,dbrCap)*10000, 2.121, years);
+  var warns = [];
+  if (total > dbrCap) warns.push('總額 '+fmtWan(total)+' 超過 DBR 22 倍上限 '+fmtWan(dbrCap)+'（月薪 '+fmtWan(salary)+'×22），超過的部分借不到，請把總額降到上限內。');
+  if (milPay > thirdCap) warns.push('國軍專案月付 '+fmtYuan(milPay)+' 超過月收 1/3 上限 '+fmtYuan(thirdCap)+'，要減少國軍專案金額或拉長期限。');
+  $('mcResult').innerHTML =
+    '<p>國軍專案 <span class="mono">'+fmtWan(mil)+'</span>・2.121% 起・'+years+' 年 → 月付 <span class="mono">'+fmtYuan(milPay)+'</span>'
+    + '（上限 '+(guarantor?'有保人 300 萬':'無保人 120 萬')+'，月付上限月收 1/3＝'+fmtYuan(thirdCap)+'）</p>'
+    + '<p>一般信貸 <span class="mono">'+fmtWan(gen)+'</span>・'+genRate+'% 起・10 年 → 月付 <span class="mono">'+fmtYuan(genPay)+'</span></p>'
+    + '<p>合計 <span class="mono">'+fmtWan(total)+'</span>，每月共繳 <span class="mono">'+fmtYuan(milPay+genPay)+'</span>'
+    + '；若全走國軍專案（'+fmtWan(Math.min(total,dbrCap))+'・'+years+' 年）月付 '+fmtYuan(allMilPay)+'，搭配一般信貸每月少繳 '+fmtYuan(Math.max(0,allMilPay-milPay-genPay))+'，但總利息較多。</p>'
+    + (warns.length ? '<p><b>⚠ '+warns.join('<br>⚠ ')+'</b></p>' : '<p>紅線檢查通過：總額在 22 倍內、國軍月付在月收 1/3 內。</p>');
+}
+['mcSalary','mcTotal','mcGeneral','mcYears','mcGuarantor','mcMil'].forEach(function(id){
+  $(id).addEventListener('input', milCombo);
+  $(id).addEventListener('change', milCombo);
+});
+
+/* ===== 區塊 J7｜輸入防呆、必填檢查、狀態保存、一鍵重置、啟動 ===== */
+function cleanNumericValue(v){
+  var s = String(v).replace(/[０-９]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)-0xFEE0); })
+    .replace(/．/g,'.').replace(/－/g,'-').replace(/,/g,'').replace(/\s/g,'');
+  s = s.replace(/[^0-9.\-]/g,'');
+  var parts = s.split('.');
+  if (parts.length > 2) s = parts[0] + '.' + parts.slice(1).join('');
+  return s;
+}
+document.addEventListener('input', function(e){
+  var inp = e.target;
+  if (!inp || inp.tagName !== 'INPUT' || inp.type !== 'text') return;
+  var cleaned = cleanNumericValue(inp.value);
+  if (cleaned !== inp.value) inp.value = cleaned;
+}, true);
+function fieldLimits(inp){
+  if (inp.id === 'age') return [18, 90];
+  if (inp.id === 'houseAge') return [0, 80];
+  if (/Rate$/.test(inp.id) || inp.id === 'policyRate') return [0, 20];
+  if (inp.id === 'npSalary' || inp.id === 'mcSalary') return [0, 100];
+  return [0, 100000];
+}
+document.querySelectorAll('input[type=text]').forEach(function(inp){
+  inp.addEventListener('focus', function(){ inp.select(); });
   inp.addEventListener('change', function(){
     var v = parseFloat(inp.value);
-    if (!isFinite(v)) return;
-    var lo = inp.min !== '' ? parseFloat(inp.min) : 0;
-    var hi = inp.max !== '' ? parseFloat(inp.max) : (/Rate$/.test(inp.id) ? 20 : Infinity);
-    var clamped = Math.min(hi, Math.max(lo, v));
-    if (clamped !== v) inp.value = clamped;
-    calc(); milSecond(); npCalc();
+    if (!isFinite(v)) { inp.value = ''; }
+    else {
+      var lim = fieldLimits(inp);
+      var clamped = Math.min(lim[1], Math.max(lim[0], v));
+      if (clamped !== v) { inp.value = clamped; toast('數值超出合理範圍，已自動修正為 '+clamped); }
+    }
+    calc(); milSecond(); npCalc(); milCombo(); saveState();
   });
 });
 
+/* ===== 必填檢查＋立即計算（防連點） ===== */
+function validateSalary(scroll){
+  var ok = $('salary').value.trim() !== '' && isFinite(parseFloat($('salary').value));
+  $('salaryRow').classList.toggle('invalid', !ok);
+  $('salaryErr').classList.toggle('show', !ok);
+  if (!ok && scroll) {
+    $('salary').scrollIntoView({behavior:'smooth', block:'center'});
+    setTimeout(function(){ $('salary').focus(); }, 350);
+    toast('請先填年薪（含獎金），才能計算');
+  }
+  return ok;
+}
+$('salary').addEventListener('input', function(){ if ($('salary').value.trim() !== '') validateSalary(false); });
+$('salary').addEventListener('blur', function(){ validateSalary(false); });
+var calcBusy = false;
+$('calcBtn').addEventListener('click', function(){
+  if (calcBusy) return;
+  if (!validateSalary(true)) return;
+  calcBusy = true;
+  var btn = $('calcBtn'), old = btn.textContent;
+  btn.disabled = true; btn.textContent = '計算中…';
+  setTimeout(function(){
+    calc(); milSecond(); npCalc(); milCombo(); saveState();
+    btn.disabled = false; btn.textContent = old; calcBusy = false;
+    toast('計算完成，結果已更新');
+    flashEl(document.querySelector('.results'));
+    if (window.innerWidth < 920) document.querySelector('.results').scrollIntoView({behavior:'smooth', block:'start'});
+  }, 350);
+});
+
+/* ===== 狀態保存（這台裝置）＋一鍵重置 ===== */
+var STATE_KEY = 'loan-max-state-v1';
+function stateEls(){ return document.querySelectorAll('input[id], select[id]'); }
+var DEFAULTS = {};
+stateEls().forEach(function(el){
+  DEFAULTS[el.id] = el.type === 'checkbox' ? el.checked : el.value;
+});
+var saveTimer = null;
+function saveState(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){
+    try {
+      var data = {};
+      stateEls().forEach(function(el){ data[el.id] = el.type === 'checkbox' ? el.checked : el.value; });
+      var tab = document.querySelector('[data-tab][aria-selected="true"]');
+      data.__tab = tab ? tab.dataset.tab : 'credit';
+      localStorage.setItem(STATE_KEY, JSON.stringify(data));
+    } catch(e) {}
+  }, 200);
+}
+function restoreState(){
+  var raw = null;
+  try { raw = localStorage.getItem(STATE_KEY); } catch(e) {}
+  if (!raw) return;
+  var data;
+  try { data = JSON.parse(raw); } catch(e) { return; }
+  stateEls().forEach(function(el){
+    if (!(el.id in data)) return;
+    if (el.type === 'checkbox') el.checked = !!data[el.id];
+    else el.value = data[el.id];
+  });
+  if (data.__tab && banks[data.__tab]) {
+    document.querySelectorAll('[data-tab]').forEach(function(b){
+      b.setAttribute('aria-selected', b.dataset.tab === data.__tab ? 'true' : 'false');
+    });
+    renderBanks(data.__tab);
+  }
+}
+document.addEventListener('input', saveState);
+document.addEventListener('change', saveState);
+$('resetBtn').addEventListener('click', function(){
+  stateEls().forEach(function(el){
+    if (el.type === 'checkbox') el.checked = !!DEFAULTS[el.id];
+    else el.value = DEFAULTS[el.id];
+  });
+  document.querySelectorAll('[data-preset]').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+  document.querySelectorAll('[data-tab]').forEach(function(b){
+    b.setAttribute('aria-selected', b.dataset.tab === 'credit' ? 'true' : 'false');
+  });
+  renderBanks('credit');
+  try { localStorage.removeItem(STATE_KEY); } catch(e) {}
+  validateSalary(false);
+  sopUpdate(); calc(); milSecond(); npCalc(); milCombo();
+  toast('已重置為預設值，勾選也清空了');
+  flashEl(document.querySelector('.results'));
+});
+
+restoreState();
+sopUpdate();
 calc();
+milSecond();
+npCalc();
+milCombo();
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
 </body>
 </html>
