@@ -1,5 +1,5 @@
 // 離線快取：讓網站可以安裝成 App，沒網路也能開
-const 快取名稱 = 'daily-check-20261231-vercel-loan';
+const 快取名稱 = 'desktop-wide-20270101-vercel-loan';
 const 要快取的檔案 = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (事件) => {

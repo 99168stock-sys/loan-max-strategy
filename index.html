@@ -4,7 +4,7 @@
   維護規則（照回測網站分區塊方法）：每個區塊 300 行以下、中文註解；
   任何區塊接近 300 行先拆新區塊，不要往舊區塊塞。改功能先找對應區塊，只動那一塊。
   全檔約 2015 行。區塊清單（行數為 2026-12-30 全面健檢時實測，最大 H10 244 行）：
-  樣式：C1 色彩變數、版面、試算器與結果卡（83行）；C2 銀行卡、收入模擬、步驟、SOP、風險卡（55行）；C3 滑桿開關、滾動管道、儀表、流程引導、提示與列印（70行）；C4 收合區塊、全管道總表（33行）
+  樣式：C1 色彩變數、版面、試算器與結果卡（83行）；C2 銀行卡、收入模擬、步驟、SOP、風險卡（55行）；C3 滑桿開關、滾動管道、儀表、流程引導、提示與列印（70行）；C4 收合區塊、全管道總表（33行）；C5 每日查核紀錄；C6 電腦版寬版多欄（2027-01-01 新增，只在 1024px 以上生效，手機版不變、計算邏輯不動）
   頁面：H1 頁首警示、目錄、六步流程引導（37行）；H10 我的情境總攻略（244行，收合，只留銀行管道）；H2 軍人專屬試算（在 H10 之後，收合）；H3 不質押股利認列（48行）；H4 額度試算器（107行）
         H9 銀行管道總表＋試算開關（收合）；H5 滾動式最大化模擬器（收合）；H6 22 倍突破口；H7 銀行比較分頁；H8 攻略順序、SOP、風險、頁尾、底部固定列；H11 每日查核紀錄（收合，逐間來源連結，樣式 C5）
   程式：J1 共用工具（35行）；J2 主試算 DBR/房貸/紅線（111行）；J3 範例、複製、銀行比較、SOP（103行）；J4 滾動模擬器（222行）
@@ -286,6 +286,81 @@ details.fold>summary:focus-visible{outline:3px solid var(--gold);outline-offset:
 .chk .src{margin-top:6px;font-size:.85rem;overflow-wrap:anywhere}
 .chk .src a{color:var(--teal);font-weight:700}
 @media(max-width:520px){.channel{flex-wrap:wrap}.channel .amt{text-align:left;flex:1 1 100%}}
+
+/* ===== 區塊 C6｜樣式：電腦版寬版多欄（2027-01-01）=====
+   只在 1024px 以上生效：容器放寬、試算表單與結果並排、多欄排版、表格不裁切。
+   1024px 以下（平板與手機）完全沿用 C1–C5 原樣，不受本區塊影響；計算邏輯未動。 */
+@media(min-width:1024px){
+  /* 錨點跳轉預留底部固定列高度，跳到區塊時不被固定列蓋住 */
+  html{scroll-padding-bottom:104px}
+  /* overflow-x:clip 防橫向捲軸又不建立捲動容器，sticky 結果卡仍可正常黏住 */
+  body{overflow-x:clip;padding-bottom:96px}
+  .wrap{max-width:1280px;padding:0 32px}
+  /* 頁首：標題一行、說明放寬 */
+  .hero{padding:48px 0 36px}
+  .hero h1{font-size:3rem}
+  .hero h1 br{display:none}
+  .hero p{max-width:62em;font-size:1.06rem}
+  .alert{padding:18px 22px}
+  nav.toc{gap:10px}
+  nav.toc a,.tocbtn{min-height:44px;padding:8px 18px}
+  nav.toc a:hover,.flow a:hover{border-color:var(--teal);background:var(--teal-soft)}
+  section{margin:40px 0;scroll-margin-top:24px}
+  h2{font-size:1.65rem}
+  .sub{max-width:72em}
+  .card{padding:26px 28px}
+  details.fold{margin:18px 0}
+  details.fold>summary{padding:18px 24px;font-size:1.18rem}
+  details.fold>summary:hover{background:var(--teal-soft)}
+  details.fold>section{padding:6px 24px 26px}
+  /* 試算：左表單、右結果並排；結果卡 sticky 但限高內捲，
+     高過視窗時在卡內捲動，不會卡死看不到下半部，也不會被底部固定列蓋住 */
+  .calc{grid-template-columns:minmax(0,1.12fr) minmax(400px,.88fr);gap:24px;align-items:start}
+  .results{position:sticky;top:20px;max-height:calc(100vh - 116px);overflow-y:auto;
+    overscroll-behavior:contain;scrollbar-width:thin}
+  .calc .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  /* 其他區塊表單：欄位自動多欄，2 欄時各佔一半、5 欄時排 4+1，不留大空洞 */
+  .grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .grid:has(>.field:only-child){max-width:420px}
+  .totalbox .amt{font-size:2.6rem}
+  /* 表格：全寬不裁切、數字不換行、長文字自動折行，無橫向捲軸 */
+  table{font-size:.98rem}
+  th,td{padding:11px 12px;overflow-wrap:break-word}
+  td.num,th.num{white-space:nowrap}
+  /* 多欄卡片區 */
+  .flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .bankgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .risks{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .sliders{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .gauges{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .years{gap:14px}
+  /* 清單型區塊改雙欄，高度對齊 */
+  .steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .steps li{margin-bottom:0}
+  .sop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .sop li{margin-bottom:0}
+  .sop label{height:100%}
+  #acList,#channelList,#securedList,#internalList{display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+  .acrow,.channel{margin-bottom:0}
+  #incomeSim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px}
+  /* 每日查核紀錄雙欄，標題與說明跨滿欄 */
+  #daily-check{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:0 16px;align-items:start}
+  #daily-check>h2,#daily-check>.sub{grid-column:1/-1}
+  /* 底部固定列與提示：內容寬度對齊容器，提示不被固定列蓋住 */
+  .stickybar{padding-left:32px;padding-right:32px}
+  .stickybar .inner{max-width:1216px}
+  #toast{bottom:104px}
+  /* 電腦版滑鼠懸停回饋（手機無此狀態，不影響觸控） */
+  .presets button:hover,.tabs button:hover,.resetbtn:hover{border-color:var(--teal)}
+  .copybtn:hover{filter:brightness(1.07)}
+}
+/* 超寬螢幕再放寬一階，內容不貼邊也不過度拉長行寬 */
+@media(min-width:1440px){
+  .wrap{max-width:1360px}
+  .stickybar .inner{max-width:1296px}
+}
 </style>
 <link rel="manifest" href="manifest.json">
 </head>
