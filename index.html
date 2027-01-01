@@ -9,6 +9,7 @@
         H9 銀行管道總表＋試算開關（收合）；H5 滾動式最大化模擬器（收合）；H6 22 倍突破口；H7 銀行比較分頁；H8 攻略順序、SOP、風險、頁尾、底部固定列；H11 每日查核紀錄（收合，逐間來源連結，樣式 C5）
   程式：J1 共用工具（35行）；J2 主試算 DBR/房貸/紅線（111行）；J3 範例、複製、銀行比較、SOP（103行）；J4 滾動模擬器（222行）
         J5 收入認列模擬（65行）；J6 軍人二胎/帶入/股利/國軍搭配（81行）；J7 防呆、保存、重置、啟動（146行）；J8 管道總表開關＋收合跳轉＋列印展開（188行）；J9 情境總攻略試算（69行）
+  2027-01-02 每日查核更新：凱基／星展首期／台銀國軍房貸／遠東樂轉貸與 Online 貸到期未查到 2027 延續（Online 貸更正為官網 2.38% 起、活動至 2026-12-31，刪除昨版 2.88% 新活動說法）、玉山 e 指信貸新專案 2.99% 起、永豐 DAWHO 輕房貸期間更新至 2027 全年＋京城合併生效、合庫國軍購屋 2.31% 起、土銀一般房貸 2.625% 起、彰銀 2027-02-23 信貸開辦費新制、H11 查核紀錄換新。
   2026-12-31 每日查核更新：國軍專案試算改保守 2.246%、中信／富邦／玉山／兆豐／永豐／遠東 Bankee 條件更新、到期提醒、新增 H11 查核紀錄。健檢紀錄（2026-12-30，與 Gemini 交叉檢查）：第3戶4成上限時二胎不補到85%（J1/J8/J9）；負號輸入直接濾除（J7）；
   剩餘本金高於成數上限/未填鑑價明講（J2）；帶入條件同步管道總表房屋欄位（J6）；情境帶入同步戶別並提示成數差異（J9）；
   列印自動展開收合區塊（J8）；滾動時間軸信貸補滿先扣信用卡分期（J4）。
@@ -31,7 +32,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="軍人月薪 8.5 萬＋股票市值 1,000 萬的增貸、信貸、保單、質押等銀行管道總表與最高額度試算，2026-12-31 查核。">
+<meta name="description" content="軍人月薪 8.5 萬＋股票市值 1,000 萬的增貸、信貸、保單、質押等銀行管道總表與最高額度試算，2027-01-02 查核。">
 <meta name="theme-color" content="#0e2a3f">
 <link rel="icon" href="data:,">
 <title>信貸房貸最高額度攻略</title>
@@ -372,14 +373,14 @@ details.fold>summary:focus-visible{outline:3px solid var(--gold);outline-offset:
     <h1>信貸＋房貸<br>最高能貸多少？</h1>
     <p>用你提供的 LINE 群組「布萊恩的股票質押&amp;貸款手札」實戰經驗，套上 2026 年最新法規，算出你的信貸上限、房貸增貸空間，並排出送件順序與 SOP。</p>
     <div class="meta">
-      <span class="chip">資料查核：2026-12-31</span>
+      <span class="chip">資料查核：2027-01-02</span>
       <span class="chip">利率皆為「起」，以銀行審核為準</span>
       <span class="chip">試算不保證核貸</span>
     </div>
     <details class="alert">
       <summary><b>2026 年最重要新規：股票市值不能再灌水信貸了（點開看）</b></summary>
       <p>金管會要求信貸回歸 <span class="mono">DBR 22 倍</span>——股票／ETF 市值不得再折算計入月收入。群組裡「股票認列 10–30%、凱基 12%（上限年收 30%）、連線 28%（上限年收 100%）」都是<b>舊制，已失效</b>。現在能認列的主要是薪資、股息（國內 54C／國外 71）與房租；保單現金價值可辦保單借款、不佔 22 倍，但不是收入認列。2026-12-28 補充：股息／配息認列未新增監理規範，屬各銀行授信認定，舊案處理待銀行公會研議——所以股利能認多少要逐行問。仍以各銀行審核為準。</p>
-      <p><b>今日到期提醒（2026-12-31）</b>：凱基 10 年期信貸與專業新世貸、星展首期優惠信貸、台銀國軍房貸辦理期限、遠東樂轉貸都到今天為止，明天起須重查、不可假設延續。逐間查核結果見下方「每日查核紀錄」。</p>
+      <p><b>跨年到期狀態（2027-01-02 查核）</b>：凱基 10 年期信貸、星展首期優惠、台銀國軍房貸、遠東樂轉貸與 Online 貸、渣打信貸限時專案、兆豐信貸活動都已在 2026-12-31 到期，今天查不到 2027 延續公告，不可假設還能辦；將來免等貸活動到 2027-01-09、連線開辦費優惠到 2027-01-20。逐間查核結果見下方「每日查核紀錄」。</p>
     </details>
   </div>
 </header>
@@ -410,7 +411,7 @@ details.fold>summary:focus-visible{outline:3px solid var(--gold);outline-offset:
 <details class="fold" data-fold="my-scenario"><summary><span>我的情境總攻略</span><span class="foldSub">月薪 8.5 萬×13.5 個月＋一間房＋股票 1,000 萬不質押，合法借最多</span></summary>
 <section id="my-scenario">
   <h2>我的情境總攻略</h2>
-  <p class="sub">定案情境：軍人月薪 85,000 元、年薪以 13.5 個月計 114.75 萬，一間房，股票市值 1,000 萬<b>不想質押</b>，只走合法銀行管道，可分 2–3 間銀行。結論先講：<b>信貸靠年薪攤提把 22 倍從 187 萬拉到約 210 萬，房子靠增貸空間，兩者相加就是主力；股票只用股息 54C 墊分母＋集保庫存當財力證明，不動質押。</b>以下數字 2026-12-31 查核、試算性質，以銀行審核為準。</p>
+  <p class="sub">定案情境：軍人月薪 85,000 元、年薪以 13.5 個月計 114.75 萬，一間房，股票市值 1,000 萬<b>不想質押</b>，只走合法銀行管道，可分 2–3 間銀行。結論先講：<b>信貸靠年薪攤提把 22 倍從 187 萬拉到約 210 萬，房子靠增貸空間，兩者相加就是主力；股票只用股息 54C 墊分母＋集保庫存當財力證明，不動質押。</b>以下數字 2027-01-02 查核、試算性質，以銀行審核為準。</p>
 
   <div class="card" style="margin-bottom:16px">
     <h3 style="margin:0 0 6px">1. 年薪認列：分母放大，22 倍多 23 萬</h3>
@@ -426,7 +427,7 @@ details.fold>summary:focus-visible{outline:3px solid var(--gold);outline-offset:
 
   <div class="card" style="margin-bottom:16px">
     <h3 style="margin:0 0 6px">2. 一間房拆法：同一鑑價額度，不重複計算</h3>
-    <p class="sub" style="margin-bottom:10px">增貸、轉增貸、理財型用的是<b>同一份房屋空間</b>（鑑價×成數－剩餘本金），三選一或組合動用，合計只算一次，不能三條各借一遍。二胎是補到更高總成數的第二順位，利率明顯較高，只補差額。央行 2026-12-18 起第 2 戶取消成數上限、無寬限期、增貸切結用途；第 3 戶／高價住宅總成數 ≤ 4 成（2026-12-17 升息半碼至 2.125%，查至 2026-12-31 未查到新公告）。</p>
+    <p class="sub" style="margin-bottom:10px">增貸、轉增貸、理財型用的是<b>同一份房屋空間</b>（鑑價×成數－剩餘本金），三選一或組合動用，合計只算一次，不能三條各借一遍。二胎是補到更高總成數的第二順位，利率明顯較高，只補差額。央行 2026-12-18 起第 2 戶取消成數上限、無寬限期、增貸切結用途；第 3 戶／高價住宅總成數 ≤ 4 成（2026-12-17 升息半碼至 2.125%，查至 2027-01-02 未查到新公告）。</p>
     <table>
       <thead><tr><th>組合</th><th>怎麼選</th></tr></thead>
       <tbody>
@@ -442,7 +443,7 @@ details.fold>summary:focus-visible{outline:3px solid var(--gold);outline-offset:
     <h3 style="margin:0 0 6px">3. 信貸分 2–3 家順序與紅線</h3>
     <ol class="steps">
       <li><b>第一家：國軍輔導理財專案</b><p>郵儲二年期定儲機動利率 2026-12-23 由 1.72% 升至 1.845%，最低加碼 +0.401%，公式約 2.246% 起（土銀已正式更新 2.246% 起；合庫、台銀官方仍列 2.121%，依公式約 2.246% 起、待銀行確認，本站試算用保守的 2.246%）。合庫無保人最高 120 萬、校級最長 7 年（尉級以下 5 年）。「月付不超過月收 1/3」本次公開來源未查到官方條文，先當現金流紅線，送件前向國軍財務單位／銀行確認。先鎖低利額度。</p></li>
-      <li><b>第二家：一般信貸補到 22 倍</b><p>210 萬扣國軍專案 120 萬，剩約 90 萬用 10 年期信貸（樂天 2.32% 起、台新 Richart 2.58% 起）補，月付更低；遠銀 Online 貸 2027-01-01～2027-06-30 新活動 2.88% 起、1～10 年、開辦費 0 元起（明載 DBR 22 倍），10 年期能降月付但不突破 DBR；Bankee 成益迅 10 年期 3.23% 起、200～700 萬、年收 110 萬以上，你年薪約 114.75 萬門檻表面符合，但仍卡 DBR 約 210 萬且須審核（開辦費 777 元、綁約 1 年、提前清償 2%）。兩筆合計仍卡 22 倍，拆家不放大總額。</p></li>
+      <li><b>第二家：一般信貸補到 22 倍</b><p>210 萬扣國軍專案 120 萬，剩約 90 萬用 10 年期信貸（樂天 2.32% 起、台新 Richart 2.58% 起）補，月付更低；遠銀 Online 貸官網活動（2.38% 起、1～10 年、開辦費綁約減免最低 0 元、明載 DBR 22 倍）已於 2026-12-31 到期，2027 延續未查到，先不要當現行方案；Bankee 成益迅 10 年期 3.23% 起、200～700 萬、年收 110 萬以上，你年薪約 114.75 萬門檻表面符合，但仍卡 DBR 約 210 萬且須審核（開辦費 777 元、綁約 1 年、提前清償 2%）。兩筆合計仍卡 22 倍，拆家不放大總額。</p></li>
       <li><b>第三家只當議價籌碼</b><p>用前兩家核准條件談利率／額度，不要三家同時丟件；聯徵短期多次查詢會扣分，依序送、間隔拉開，送件前 3 個月停止新辦卡與分期。</p></li>
       <li><b>紅線：月付 ≤ 月收 1/3</b><p>以月薪 8.5 萬計上限 28,333 元（現金流紅線；官方條文本次未查到，送件前確認）；範例兩筆信貸月付合計約 2.4 萬，在紅線內。再加增貸月付前，先看總月付佔月收比例，保留緊急預備金。</p></li>
     </ol>
@@ -524,9 +525,9 @@ details.fold>summary:focus-visible{outline:3px solid var(--gold);outline-offset:
       <table>
         <thead><tr><th>銀行</th><th>利率</th><th>額度備註</th></tr></thead>
         <tbody>
-          <tr><td>合作金庫</td><td class="num">約 2.246% 起</td><td>官方仍列 2.121%，依公式約 2.246% 起、待銀行確認；無保人最高 120 萬、有保人 300 萬（仍受 22 倍卡 187 萬）；校級最長 7 年／尉級以下 5 年</td></tr>
+          <tr><td>合作金庫</td><td class="num">約 2.246% 起</td><td>第三方 2026-12-26 查官網已見 2.246% 起、今日未能親驗新版頁面；無保人最高 120 萬、有保人 300 萬（仍受 22 倍卡 187 萬）；校級最長 7 年／尉級以下 5 年</td></tr>
           <tr><td>土地銀行</td><td class="num">2.246% 起</td><td>已正式更新；依軍階加碼</td></tr>
-          <tr><td>臺灣銀行</td><td class="num">約 2.246% 起</td><td>官方仍列 2.121%，依公式約 2.246% 起、待銀行確認；國軍房貸辦理期限至 2026-12-31</td></tr>
+          <tr><td>臺灣銀行</td><td class="num">約 2.246% 起</td><td>官方仍列 2.121%，依公式約 2.246% 起、待銀行確認；國軍房貸辦理期限至 2026-12-31 已到期、2027 延續未查到</td></tr>
           <tr><td>兆豐銀行</td><td class="num">待確認</td><td>國軍專案本次未查到公開數字，送件前確認</td></tr>
           <tr><td>台新銀行</td><td class="num">2.40% 起</td><td>依軍階加碼</td></tr>
         </tbody>
@@ -554,7 +555,7 @@ details.fold>summary:focus-visible{outline:3px solid var(--gold);outline-offset:
 
     <div class="card" style="margin-bottom:16px">
       <h3 style="margin:0 0 6px">有沒有 10 年以上的信貸？最長就是 10 年（120 期）</h3>
-      <p class="sub" style="margin-bottom:10px">2026-12 查核：分期信貸最長 10 年／120 期，沒有 15 年期分期信貸。國軍專案利率最低（約 2.246% 起，土銀已更新、合庫台銀待確認）但最長 7 年、且不超過剩餘役期；想把月付壓低，就看下面 10 年期方案——額度天花板再高，你的總額仍卡 DBR 22 倍的 187 萬。</p>
+      <p class="sub" style="margin-bottom:10px">2026-12 查核：分期信貸最長 10 年／120 期，沒有 15 年期分期信貸。國軍專案利率最低（約 2.246% 起，土銀已更新、合庫待親驗、台銀待確認）但最長 7 年、且不超過剩餘役期；想把月付壓低，就看下面 10 年期方案——額度天花板再高，你的總額仍卡 DBR 22 倍的 187 萬。</p>
       <table>
         <thead><tr><th>10 年期信貸方案</th><th>利率</th><th>額度／條件</th></tr></thead>
         <tbody>
@@ -563,10 +564,10 @@ details.fold>summary:focus-visible{outline:3px solid var(--gold);outline-offset:
           <tr><td>將來銀行・免等貸</td><td class="num">2.72% 起</td><td>120 期、最高 800 萬</td></tr>
           <tr><td>元大銀行一般信貸</td><td class="num">2.99% 起</td><td>最長 10 年、最高 1,000 萬</td></tr>
           <tr><td>LINE Bank 分期信貸</td><td class="num">3.08% 起</td><td>120 期、最高 800 萬</td></tr>
-          <tr><td>凱基銀行十年期信貸</td><td class="num">3.28% 起</td><td>最高 1,000 萬，專案至 2026-12-31 到期、明天起須重查；主打醫師／上市櫃員工／公教，軍人是否適用優惠利率要先確認（專業新世貸 2.88% 起／1,000 萬亦至 2026-12-31，未明列軍人）</td></tr>
-          <tr><td>星展銀行・星富貸／星享貸</td><td class="num">3.03% 起</td><td>最高 500 萬，首期優惠至 2026-12-31 到期、明天起須重查</td></tr>
+          <tr><td>凱基銀行十年期信貸</td><td class="num">3.28% 起</td><td>最高 1,000 萬，活動至 2026-12-31 已到期、2027 延續未查到；主打醫師／上市櫃員工／公教，軍人是否適用優惠利率要先確認（專業新世貸 2.88% 起 2027 期間亦未查到，未明列軍人）</td></tr>
+          <tr><td>星展銀行・星富貸／星享貸</td><td class="num">3.03% 起</td><td>最高 500 萬，首期優惠至 2026-12-31 已到期、2027 新條件未查到（星富貸 3.03% 起／7 年、星享貸 3.16% 起／10 年）</td></tr>
           <tr><td>遠東 Bankee・成益迅</td><td class="num">3.23% 起</td><td>10 年、200–700 萬，年收 110 萬以上——你年薪約 114.75 萬（13.5 個月）門檻表面符合，但仍卡 DBR 約 210 萬且須審核；開辦費 777 元、綁約 1 年、提前清償 2%</td></tr>
-          <tr><td>遠東銀行・Online 貸（2027 新活動）</td><td class="num">2.88% 起</td><td>2027-01-01～2027-06-30、1–10 年、開辦費 0 元起，明載 DBR 22 倍；10 年期降月付但不突破 DBR</td></tr>
+          <tr><td>遠東銀行・Online 貸</td><td class="num">2.38% 起</td><td>官網活動 2026-07-01～2026-12-31 已到期、2027 延續未查到；1–10 年、開辦費 2,588～8,000 元綁約減免最低 0 元，明載 DBR 22 倍（昨版寫 2027 新活動 2.88% 起，今日查官網無此活動，已更正）</td></tr>
         </tbody>
       </table>
       <h3 style="margin:18px 0 6px">以 187 萬試算：7 年 vs 10 年月付</h3>
@@ -648,7 +649,7 @@ details.fold>summary:focus-visible{outline:3px solid var(--gold);outline-offset:
       <li><b>最後房貸增貸／二胎</b><p>有房子再用上方欄位算空間；二胎利率高於前兩者，只補不足的額度。</p></li>
       <li><b>申請前 3 個月保持乾淨</b><p>不要新增聯徵查詢、不要新辦信用卡或分期，信用卡分期會直接吃掉 187 萬額度。</p></li>
     </ol>
-    <p class="sub" style="margin-top:12px">資料來源：國防部國軍輔導理財專案公告、各銀行公開方案，2026-12-31 查核；利率皆為「起」，試算不保證核貸。</p>
+    <p class="sub" style="margin-top:12px">資料來源：國防部國軍輔導理財專案公告、各銀行公開方案，2027-01-02 查核；利率皆為「起」，試算不保證核貸。</p>
     <button type="button" class="copybtn" id="applyMine" style="max-width:420px">把我的條件帶入下方試算器（年薪 102 萬・股票 1,000 萬・不含房子）</button>
   </section>
 </details>
@@ -819,13 +820,13 @@ details.fold>summary:focus-visible{outline:3px solid var(--gold);outline-offset:
 <details class="fold" data-fold="all-channels"><summary><span>增貸與銀行管道總表＋試算</span><span class="foldSub">不只房貸信貸，能合法搞到錢的逐條開關算合計</span></summary>
 <section id="all-channels">
   <h2>增貸與銀行管道總表＋試算</h2>
-  <p class="sub">2026-12-31 查核公開資料，利率皆為「起／約」，以承辦機構審核為準。順序依「利率低、風險低」排；每條標額度算法、利率、是否算 DBR 22 倍、月付型態與風險。勾選即計入下方合計，<b>共用同一擔保／同一 22 倍空間的只計一次</b>。</p>
+  <p class="sub">2027-01-02 查核公開資料，利率皆為「起／約」，以承辦機構審核為準。順序依「利率低、風險低」排；每條標額度算法、利率、是否算 DBR 22 倍、月付型態與風險。勾選即計入下方合計，<b>共用同一擔保／同一 22 倍空間的只計一次</b>。</p>
 
   <div class="card" style="margin-bottom:16px">
     <h3 style="margin:0 0 6px">先講增貸：原銀行增貸怎麼算</h3>
     <p class="sub" style="margin-bottom:10px">公式：<b>增貸空間 ＝ 房屋鑑價 × 成數 － 剩餘本金</b>。原銀行增貸免重新設定抵押、速度最快；轉增貸是換銀行重新鑑價＋增貸，空間可能更大但要付代書、設定與違約金成本。央行 2026-12-18 起：第 2 戶取消成數上限（幾成由銀行核）、增貸切結資金用途非流向受限不動產、存續期間可辦無 3 年限制、無寬限期；第 3 戶以上／高價住宅總成數 ≤ 房價 4 成、無寬限期（<a href="https://toestate.tw/learn/mortgage-ltv" target="_blank" rel="noopener">央行規定整理</a>）。</p>
     <table>
-      <thead><tr><th>銀行房貸／增貸（2026-12-31 查核）</th><th>利率</th><th>成數／年限／費用</th></tr></thead>
+      <thead><tr><th>銀行房貸／增貸（2027-01-02 查核）</th><th>利率</th><th>成數／年限／費用</th></tr></thead>
       <tbody>
         <tr><td>兆豐・優利房貸</td><td class="num">2.723% 起</td><td>最高 8 成・最長 30 年；開辦費核貸額度 0.15%、最低 5,000 元，信用查詢費 300 元（基準日 2026-12-22）；循環理財型 2.923% 起、鑑價最高 7 成</td></tr>
         <tr><td>中國信託・購屋／轉增貸</td><td class="num">購屋 3.02% 起／轉增貸 3.54% 起</td><td>最高 85 成、轉增貸最長 30 年、開辦費 20,000 元（基準日 2026-12-23）；舊「前 6 月 2.3%、後 2.68%」官網已查不到</td></tr>
@@ -833,7 +834,7 @@ details.fold>summary:focus-visible{outline:3px solid var(--gold);outline-offset:
         <tr><td>玉山・指數型房貸</td><td class="num">2.88–3.30% 起</td><td>一段式、鑑價 7–8 成、20 年為原則；2026-12-21 收費公告每案 20,000 元、無違約金方案 30,000 元（產品頁舊寫 15,000 元，以新公告為準／送件確認）；理財型 3.05–3.47% 起、二順位 3.99–10% 起</td></tr>
         <tr><td>台北富邦・購屋／轉增貸／理財家</td><td class="num">購屋 2.85–4.85%</td><td>鑑價 80%・最長 30 年、帳管費 5,000 元；2.65% 起是原屋融資／轉增貸分期型、不是一般購屋；理財家循環型 3.35% 起、鑑價 80%、最長 5 年、費用 8,000 元（專案／同時辦分期型 5,000 元起）</td></tr>
         <tr><td>第一銀行・購屋</td><td class="num">2.7% 起</td><td>開辦費千分之 1.5、最低 5,000 元，2027-01-19 起最低調為 6,000 元</td></tr>
-        <tr><td>遠東・樂轉貸</td><td class="num">轉貸 2.55% 起／增貸循環 2.78% 起</td><td>增貸循環免綁約；專案至 2026-12-31，2027 是否延續未查到，明天起須重查</td></tr>
+        <tr><td>遠東・樂轉貸</td><td class="num">轉貸 2.55% 起／增貸循環 2.78% 起</td><td>增貸循環免綁約；專案至 2026-12-31 已到期，2027 延續未查到，不宜再當現行專案</td></tr>
       </tbody>
     </table>
     <p class="sub" style="margin:10px 0 0">增貸資金用途須切結，違規流向受限不動產或股市被查獲，可能被收回貸款；簽約前確認手續費、綁約與提前清償違約金。</p>
@@ -952,8 +953,8 @@ details.fold>summary:focus-visible{outline:3px solid var(--gold);outline-offset:
     </div>
 
     <div class="card" style="margin-bottom:16px">
-      <h3 style="margin:0 0 6px">2026-12-31 查核補強：合法突破只有這幾條</h3>
-      <p class="sub" style="margin:0">① <b>有擔保不計 DBR</b>（房貸增貸／轉增貸／理財型／二胎、保單、定存質借等），但月付仍計入銀行收支比，信貸先借滿可能讓增貸被砍額度，兩邊一起談。② <b>收入認列逐行確認</b>：實際股利（54C／71）認列屬各銀行授信認定（2026-12-28 補充未新增規範），逐行問認列率與看幾年；年終／考績獎金攤提若銀行認列，DBR 上限由只算月薪約 187 萬拉到約 210 萬（須銀行認列，不是保證）。③ <b>門檻型方案對照你的年薪</b>：Bankee 成益迅年收 110 萬以上、你約 114.75 萬表面符合，但仍卡 DBR 約 210 萬且須審核；遠銀 Online 貸 10 年期 2.88% 起能降月付、明載 DBR 22 倍，不突破上限。④ <b>拆 2–3 家不突破歸戶 22 倍</b>，拆家只用來比利率、年限與議價。本站不新增違法／灰色／非銀行管道。</p>
+      <h3 style="margin:0 0 6px">2027-01-02 查核補強：合法突破只有這幾條</h3>
+      <p class="sub" style="margin:0">① <b>有擔保不計 DBR</b>（房貸增貸／轉增貸／理財型／二胎、保單、定存質借等），但月付仍計入銀行收支比，信貸先借滿可能讓增貸被砍額度，兩邊一起談。② <b>收入認列逐行確認</b>：實際股利（54C／71）認列屬各銀行授信認定（2026-12-28 補充未新增規範），逐行問認列率與看幾年；年終／考績獎金攤提若銀行認列，DBR 上限由只算月薪約 187 萬拉到約 210 萬（須銀行認列，不是保證）。③ <b>門檻型方案對照你的年薪</b>：Bankee 成益迅年收 110 萬以上、你約 114.75 萬表面符合，但仍卡 DBR 約 210 萬且須審核；遠銀 Online 貸官網活動（2.38% 起、10 年期、明載 DBR 22 倍）已到期、2027 延續未查到；玉山 e 指信貸 2027 新專案第 2 期起 2.99% 起（至 2027-03-31）可比價，但同樣卡 DBR。④ <b>拆 2–3 家不突破歸戶 22 倍</b>，拆家只用來比利率、年限與議價。本站不新增違法／灰色／非銀行管道。</p>
     </div>
 
     <h3 style="font-size:1.15rem;margin:0 0 6px">不卡 22 倍的管道與各自上限</h3>
@@ -974,13 +975,13 @@ details.fold>summary:focus-visible{outline:3px solid var(--gold);outline-offset:
 <details class="fold" data-fold="banks"><summary><span>各銀行借貸資訊比較</span><span class="foldSub">信貸／房貸方案分頁</span></summary>
 <section id="banks">
     <h2>四、各銀行借貸資訊比較</h2>
-    <p class="sub">2026-12 公開資料，2026-12-31 查核；利率都是「起」，實際依個人條件浮動。群組經驗：<b>信貸優先找三大純網銀，次優先薪資轉帳銀行</b>；中國信託不要第一家丟（要嘛極好、要嘛極差，適合當第 2、3 家製造競爭）。實體銀行開辦費約 3,000–9,000 元，純網銀約 0–2,000 元。</p>
+    <p class="sub">2027-01-02 查核公開資料；利率都是「起」，實際依個人條件浮動。群組經驗：<b>信貸優先找三大純網銀，次優先薪資轉帳銀行</b>；中國信託不要第一家丟（要嘛極好、要嘛極差，適合當第 2、3 家製造競爭）。實體銀行開辦費約 3,000–9,000 元，純網銀約 0–2,000 元。</p>
     <div class="tabs" role="tablist" aria-label="貸款類型">
       <button type="button" role="tab" aria-selected="true" aria-controls="bankGrid" data-tab="credit">信用貸款</button>
       <button type="button" role="tab" aria-selected="false" aria-controls="bankGrid" data-tab="mortgage">房貸／理財型房貸</button>
     </div>
     <div class="bankgrid" id="bankGrid" role="tabpanel" aria-label="銀行方案列表"></div>
-    <p class="sub" style="margin-top:14px">房貸通則（2026-12）：五大行平均利率約 2.31%，一般房貸公開最低約 2.5–2.98%；成數最高 8 成（部分 85 成），年限 20–40 年，寬限期最高 3 年。央行 2026-12-18 起第 2 戶取消成數上限但仍無寬限期，第 3 戶以上／高價住宅 ≤ 4 成；增貸須切結資金用途。2026-12-17 央行升息半碼至 2.125%，查至 2026-12-31 未查到新公告，機動利率貸款月付會跟著變。常見限制：年齡＋年限 ≤ 75、屋齡＋年限 &lt; 50。</p>
+    <p class="sub" style="margin-top:14px">房貸通則（2026-12）：五大行平均利率約 2.31%，一般房貸公開最低約 2.5–2.98%；成數最高 8 成（部分 85 成），年限 20–40 年，寬限期最高 3 年。央行 2026-12-18 起第 2 戶取消成數上限但仍無寬限期，第 3 戶以上／高價住宅 ≤ 4 成；增貸須切結資金用途。2026-12-17 央行升息半碼至 2.125%，查至 2027-01-02 未查到新公告，機動利率貸款月付會跟著變。常見限制：年齡＋年限 ≤ 75、屋齡＋年限 &lt; 50。</p>
   </section>
 </details>
 
@@ -1027,41 +1028,41 @@ details.fold>summary:focus-visible{outline:3px solid var(--gold);outline-offset:
 
 
   <!-- ===== 區塊 H11｜每日查核紀錄（預設收合，逐間可驗證） ===== -->
-<details class="fold" data-fold="daily-check"><summary><span>每日查核紀錄</span><span class="foldSub">2026-12-31 查 23 間銀行＋央行／金管會，未查到的明寫未查到</span></summary>
+<details class="fold" data-fold="daily-check"><summary><span>每日查核紀錄</span><span class="foldSub">2027-01-02 查 23 間銀行＋央行／金管會，未查到的明寫未查到</span></summary>
 <section id="daily-check">
-    <h2>每日查核紀錄（2026-12-31）</h2>
-    <p class="sub">今天查了 23 間銀行＋央行／金管會，銀行官網優先。結果標示：<b>有變化／到期</b>要優先看，<b>待確認／未查到</b>表示公開來源查不到、不假裝查過，送件前向銀行確認。明天（2027-01-01）起，今日到期的凱基、星展、台銀國軍房貸、遠東樂轉貸須重查，不可假設延續。</p>
-    <div class="chk"><div class="top"><b>連線 LINE Bank</b><span class="tag secured">無變化</span></div><div class="proj">查核專案：分期信貸</div><p>3.08% 起、10～800 萬、最長 120 期、綁約至少 3 個月另有不綁約、開辦費 1,688／2,888 元</p><p class="src">來源：<a href="https://www.linebank.com.tw/loan/installment-loan" target="_blank" rel="noopener">https://www.linebank.com.tw/loan/installment-loan</a></p></div>
-    <div class="chk"><div class="top"><b>將來銀行</b><span class="tag secured">信貸無變化</span></div><div class="proj">查核專案：免等貸、房貸</div><p>信貸 2.72% 起、800 萬、120 期、綁約 12 個月（開辦費／綁約為彙整資料）；房貸 2.75% 起為彙整資料</p><p class="src">來源：<a href="https://ebank.nextbank.com.tw/nextuseraccountloan" target="_blank" rel="noopener">https://ebank.nextbank.com.tw/nextuseraccountloan</a></p></div>
-    <div class="chk"><div class="top"><b>樂天銀行</b><span class="tag internal">無變化證據（間接查證）</span></div><div class="proj">查核專案：樂天貸</div><p>2.32% 起、500 萬、120 期；官網 JS 頁文字擷取不到，數字為 2026-12-30 彙整間接查證，綁約月數未查到</p><p class="src">來源：<a href="https://www.rakuten-bank.com.tw/portal/product/loan" target="_blank" rel="noopener">https://www.rakuten-bank.com.tw/portal/product/loan</a></p></div>
-    <div class="chk"><div class="top"><b>凱基銀行</b><span class="tag old">無變化但今日到期</span></div><div class="proj">查核專案：10 年期信貸、專業新世貸</div><p>3.28% 起／1,000 萬、2.88% 起／1,000 萬，均 2026-12-31 到期；軍人適用未查到，專業新世貸未明列軍人</p><p class="src">來源：<a href="https://www.kgibank.com.tw/webpages/loan-personal-campaign/index.html" target="_blank" rel="noopener">https://www.kgibank.com.tw/webpages/loan-personal-campaign/index.html</a></p></div>
-    <div class="chk"><div class="top"><b>台新 Richart</b><span class="tag secured">無變化</span></div><div class="proj">查核專案：Richart 信貸</div><p>2.58% 起、1～500 萬、6～120 期；15 萬以上綁約與開辦費未查到</p><p class="src">來源：<a href="https://richart.tw/TSDIB_RichartWeb/loan/all-personal-loan" target="_blank" rel="noopener">https://richart.tw/TSDIB_RichartWeb/loan/all-personal-loan</a></p></div>
-    <div class="chk"><div class="top"><b>元大銀行</b><span class="tag">查到現況</span></div><div class="proj">查核專案：鑽金貸、指數型房貸</div><p>信貸前三期 1.68% 起、第 4 期起 2.99%～13%、最高 1,000 萬、最長 10 年；房貸最高鑑價 85%、最長 40 年；綁約月數未查到</p><p class="src">來源：<a href="https://www.yuantabank.com.tw/bankwebIMG/event/Bank_Act2022/loanapply/index.html" target="_blank" rel="noopener">https://www.yuantabank.com.tw/bankwebIMG/event/Bank_Act2022/loanapply/index.html</a></p></div>
-    <div class="chk"><div class="top"><b>中國信託</b><span class="tag old">有變化</span></div><div class="proj">查核專案：購屋、轉增貸、信貸</div><p>購屋 3.02% 起、最高 85 成、開辦費 20,000 元；轉增貸／融資 3.54% 起、85 成、最長 30 年、開辦費 20,000 元（基準日 2026-12-23）；舊「前 6 月 2.3%、後 2.68%」官網已查不到；軍公教／二胎未查到</p><p class="src">來源：<a href="https://www.ctbcbank.com/content/dam/minisite/long/loan/mortgage/info.html" target="_blank" rel="noopener">https://www.ctbcbank.com/content/dam/minisite/long/loan/mortgage/info.html</a></p></div>
-    <div class="chk"><div class="top"><b>台北富邦</b><span class="tag old">有變化</span></div><div class="proj">查核專案：購屋、轉增貸、理財家</div><p>購屋 2.85%～4.85%、鑑價 80%、最長 30 年、帳管費 5,000 元；2.65% 起是原屋融資／轉增貸分期型；理財家循環型 3.35% 起、鑑價 80%、最長 5 年、費用 8,000 元（專案／同時辦分期型 5,000 元起）；軍公教／二胎未查到</p><p class="src">來源：<a href="https://www.fubon.com/banking/personal/mortgage/home_loan/home_loan.htm" target="_blank" rel="noopener">https://www.fubon.com/banking/personal/mortgage/home_loan/home_loan.htm</a></p></div>
-    <div class="chk"><div class="top"><b>玉山銀行</b><span class="tag old">有變化</span></div><div class="proj">查核專案：房貸、理財型、二順位、公教信貸</div><p>指數型房貸一段式 2.88%～3.30% 起、鑑價 7～8 成、20 年為原則；2026-12-21 收費公告每案 20,000 元、無違約金方案 30,000 元（產品頁舊寫 15,000 元，以新公告為準／送件確認）；理財型 3.05%～3.47% 起；二順位 3.99%～10% 起；循環信貸 5% 起無變化；公教信貸未明文含軍人，軍人適用未查到</p><p class="src">來源：<a href="https://www.esunbank.com/zh-tw/personal/loan/house/adjustable-rate-mortgages" target="_blank" rel="noopener">https://www.esunbank.com/zh-tw/personal/loan/house/adjustable-rate-mortgages</a></p></div>
-    <div class="chk"><div class="top"><b>國泰世華</b><span class="tag internal">查到現況、須再確認</span></div><div class="proj">查核專案：購屋、轉貸、循環型、二順位、信貸</div><p>一般購屋 2.82% 起、優質 2.76% 起、循環 3.32% 起、二順位 3.45% 起（20～150 萬）；官網基準日 2025-05-24 較舊，軍人適用未查到</p><p class="src">來源：<a href="https://www.cathaybk.com.tw/cathaybk/personal/loan/product/personal-loan/" target="_blank" rel="noopener">https://www.cathaybk.com.tw/cathaybk/personal/loan/product/personal-loan/</a></p></div>
-    <div class="chk"><div class="top"><b>永豐銀行</b><span class="tag internal">標示修正、利率大致無變化</span></div><div class="proj">查核專案：購屋、轉貸、理財型、私房錢</div><p>購屋 2.7% 起、85 成、最長 40 年；轉貸 2.6% 起、85 成、最長 30 年；理財型額度動用 2.94% 起無變化；私房錢循環信貸 3.5% 起無變化</p><p class="src">來源：<a href="https://bank.sinopac.com/sinopacBT/webevents/Dawho/hot/mortgage/index.html" target="_blank" rel="noopener">https://bank.sinopac.com/sinopacBT/webevents/Dawho/hot/mortgage/index.html</a></p></div>
-    <div class="chk"><div class="top"><b>兆豐銀行</b><span class="tag old">有變化</span></div><div class="proj">查核專案：優利房貸、循環理財型、信貸</div><p>優利房貸 2.723% 起、最高 8 成、最長 30 年；循環理財型 2.923% 起、鑑價最高 7 成；開辦費核貸額度 0.15%、最低 5,000 元，信用查詢費 300 元（基準日 2026-12-22）；國軍／二胎未查到</p><p class="src">來源：<a href="https://www.megabank.com.tw/personal/loan/mrge-loan/mortgage/mortgage-diversity" target="_blank" rel="noopener">https://www.megabank.com.tw/personal/loan/mrge-loan/mortgage/mortgage-diversity</a></p></div>
-    <div class="chk"><div class="top"><b>星展銀行</b><span class="tag old">到期提醒</span></div><div class="proj">查核專案：星富貸／星享貸、指數型房貸</div><p>信貸 3.03% 起、最高 500 萬、首期優惠至 2026-12-31；房貸 2.45% 起優惠至 2027-01-31；軍公教／增貸／二胎／理財型未查到；官網產品頁完整連結未查到，下方為彙整來源</p><p class="src">來源：<a href="https://shanghaodai.com/bank-loan-rates/" target="_blank" rel="noopener">https://shanghaodai.com/bank-loan-rates/</a></p></div>
-    <div class="chk"><div class="top"><b>渣打銀行</b><span class="tag internal">部分未查到</span></div><div class="proj">查核專案：傳統型／循環型房貸</div><p>傳統型 2.4% 起、循環型 2.58% 起／上限 80%／最高 3,000 萬；信貸官網條件未查到，不採第三方數字為官網值</p><p class="src">來源：<a href="https://www.sc.com/content/dam/sc/tw/zh_tw/mortgages/docs/heloc-user-guide.pdf" target="_blank" rel="noopener">https://www.sc.com/content/dam/sc/tw/zh_tw/mortgages/docs/heloc-user-guide.pdf</a></p></div>
-    <div class="chk"><div class="top"><b>臺灣銀行</b><span class="tag old">待確認／到期</span></div><div class="proj">查核專案：國軍信貸／房貸、築巢優利貸</div><p>國軍信貸官方仍列 2.121% 起、依公式約 2.246% 起待確認；國軍房貸辦理期限至 2026-12-31；築巢優利貸 2.31% 但軍職不適用</p><p class="src">來源：<a href="https://cln.bot.com.tw/fln/fln01002/020?product=CLN_03" target="_blank" rel="noopener">https://cln.bot.com.tw/fln/fln01002/020?product=CLN_03</a></p></div>
-    <div class="chk"><div class="top"><b>合作金庫</b><span class="tag internal">待確認</span></div><div class="proj">查核專案：國軍專案、軍公教信貸</div><p>免保 120 萬、徵保 300 萬、校級最長 7 年／尉級以下 5 年；利率官方仍列 2.121%、依公式約 2.246% 起待確認；軍公教信貸兩來源差 0.2 個百分點待再核</p><p class="src">來源：<a href="https://www.tcb-bank.com.tw/personal-banking/loan/credit-loan/public" target="_blank" rel="noopener">https://www.tcb-bank.com.tw/personal-banking/loan/credit-loan/public</a></p></div>
-    <div class="chk"><div class="top"><b>土地銀行</b><span class="tag old">有變化</span></div><div class="proj">查核專案：國軍專案、貼心相貸、房貸</div><p>國軍信貸已正式更新 2.246% 起；貼心相貸 2.27%、最高 200 萬；公教房貸軍事機構人員除外</p><p class="src">來源：<a href="https://www.mnd.gov.tw/File/55597" target="_blank" rel="noopener">https://www.mnd.gov.tw/File/55597</a></p></div>
-    <div class="chk"><div class="top"><b>華南銀行</b><span class="tag internal">查到現況、舊基準須確認</span></div><div class="proj">查核專案：真心好貸、快易貸、房貸、理財型</div><p>真心好貸明文不含軍職且頁面基準日舊；快易貸 2.49% 起／500 萬／7 年；國軍專案未查到</p><p class="src">來源：<a href="https://www.hncb.com.tw/wps/portal/HNCB/per_finance/loan/credit/true_heart_loan" target="_blank" rel="noopener">https://www.hncb.com.tw/wps/portal/HNCB/per_finance/loan/credit/true_heart_loan</a></p></div>
-    <div class="chk"><div class="top"><b>彰化銀行</b><span class="tag">查到現況</span></div><div class="proj">查核專案：購屋、理財型、薪轉／菁英／一般信貸</div><p>購屋 2.6% 起／8 成／30 年；一般信貸 4.61% 起且明載無擔保不超過月收 22 倍；公教信貸／國軍／二胎公開數字未查到</p><p class="src">來源：<a href="https://www.bankchb.com/frontend/mashup.jsp?funcId=ebd36fcb15" target="_blank" rel="noopener">https://www.bankchb.com/frontend/mashup.jsp?funcId=ebd36fcb15</a></p></div>
-    <div class="chk"><div class="top"><b>第一銀行</b><span class="tag internal">已公告將變</span></div><div class="proj">查核專案：公教／薪轉信貸、購屋、理財型</div><p>公教信貸 3.35% 起／300 萬／84 期但官網未列軍人；購屋 2.7% 起；房貸開辦費千分之 1.5、最低 5,000 元，2027-01-19 起最低調為 6,000 元</p><p class="src">來源：<a href="https://ibank.firstbank.com.tw/NetBankNonTxn/ConsumerLoans/index.html" target="_blank" rel="noopener">https://ibank.firstbank.com.tw/NetBankNonTxn/ConsumerLoans/index.html</a></p></div>
-    <div class="chk"><div class="top"><b>上海商銀</b><span class="tag">查到現況</span></div><div class="proj">查核專案：超優貸、指數型／活用型房貸</div><p>信貸 3.37%～10.91%／300 萬／5 年、免提前清償違約金；房貸 2.68% 起／30 年；軍公教／二胎未查到</p><p class="src">來源：<a href="https://www.scsb.com.tw/content/ind/ind_06_a1.html" target="_blank" rel="noopener">https://www.scsb.com.tw/content/ind/ind_06_a1.html</a></p></div>
-    <div class="chk"><div class="top"><b>王道銀行</b><span class="tag internal">查到現況、須確認</span></div><div class="proj">查核專案：一般信貸、一般房貸</div><p>信貸 3.49%～16%／500 萬／7 年；房貸 2.45% 起／30 年、僅一順位；軍公教／二胎／理財型未查到，頁面基準日較舊</p><p class="src">來源：<a href="https://www.o-bank.com/zh-tw/retail/loan/personal/personalmain" target="_blank" rel="noopener">https://www.o-bank.com/zh-tw/retail/loan/personal/personalmain</a></p></div>
-    <div class="chk"><div class="top"><b>遠東 Bankee</b><span class="tag old">有變化／到期</span></div><div class="proj">查核專案：Online 貸、成益迅、樂轉貸、二順位</div><p>Online 貸 2027-01-01～2027-06-30 新活動 2.88% 起、1～10 年、開辦費 0 元起，明載 DBR 22 倍；成益迅 10 年期 3.23% 起、200～700 萬、年收 110 萬以上、開辦費 777 元、綁約 1 年、提前清償 2%；樂轉貸轉貸 2.55% 起、增貸循環 2.78% 起免綁約，專案至 2026-12-31，2027 是否延續未查到；二順位 4.0% 起為整理資料</p><p class="src">來源：<a href="https://www.feib.com.tw/upload/personalloan/event/PL2/FEIBEVENT.html" target="_blank" rel="noopener">https://www.feib.com.tw/upload/personalloan/event/PL2/FEIBEVENT.html</a></p></div>
-    <div class="chk"><div class="top"><b>中央銀行</b><span class="tag secured">無新變化</span></div><div class="proj">查核專案：升息與房市信用管制</div><p>2026-12-17 升息半碼至 2.125%、12-18 起第 2 戶取消成數上限但無寬限期、第 3 戶／高價住宅最高 4 成；未查到 2026-12-18 後新公告；央行官網原文完整連結未查到，下方為中央社報導</p><p class="src">來源：<a href="https://www.cna.com.tw/news/afe/202612170250.aspx" target="_blank" rel="noopener">https://www.cna.com.tw/news/afe/202612170250.aspx</a></p></div>
-    <div class="chk"><div class="top"><b>金管會／銀行公會</b><span class="tag internal">補充說明、無新管制</span></div><div class="proj">查核專案：DBR 22 倍、股票市值與股利認列</div><p>2026-12-23 起股票／ETF 市值不宜折算月收入、DBR 22 倍；12-28 補充股息／配息認列未新增監理規範，屬各銀行授信認定，舊案處理待銀行公會研議；未查到更新函文</p><p class="src">來源：<a href="https://www.cna.com.tw/news/afe/202612270065.aspx" target="_blank" rel="noopener">https://www.cna.com.tw/news/afe/202612270065.aspx</a></p></div>
+    <h2>每日查核紀錄（2027-01-02）</h2>
+    <p class="sub">今天查了 23 間銀行＋央行／金管會，銀行官網優先；官網 JS 頁擷取不到的，註明是彙整站查官網的數字，不冒充親驗。跨年重點：凱基、星展首期、台銀國軍房貸、遠東樂轉貸與 Online 貸、渣打信貸、兆豐信貸活動已到期且查不到 2027 延續；玉山 e 指信貸換新專案、永豐 DAWHO 期間更新＋京城合併生效、合庫國軍購屋更新、土銀一般房貸調升、彰銀公告 2027-02-23 信貸開辦費新制。遠東 Online 貸昨版「2027 新活動 2.88% 起」今日查官網無此活動，已更正並向 Ching 說明。</p>
+    <div class="chk"><div class="top"><b>連線 LINE Bank</b><span class="tag secured">無變化</span></div><div class="proj">查核專案：分期信貸</div><p>3.08% 起、10～800 萬、最長 120 期、綁約至少 3 個月另有不綁約、開辦費綁約 1,688／不綁約 2,888 元，開辦費優惠至 2027-01-20；官網原文本次擷取不到，數字為彙整站 2026-12-30 查官網</p><p class="src">來源：<a href="https://www.linebank.com.tw/loan/installment-loan" target="_blank" rel="noopener">https://www.linebank.com.tw/loan/installment-loan</a></p></div>
+    <div class="chk"><div class="top"><b>將來銀行</b><span class="tag internal">無變化・活動將到期</span></div><div class="proj">查核專案：免等貸、優惠房貸</div><p>信貸 2.72% 起、800 萬、120 期，活動期間至 2027-01-09，將到期須追蹤延續；開辦費 6,000 元、MyData 優惠 3,088 元；房貸 2.75% 起（彙整資料）；綁約條件未查到</p><p class="src">來源：<a href="https://ebank.nextbank.com.tw/nextuseraccountloan" target="_blank" rel="noopener">https://ebank.nextbank.com.tw/nextuseraccountloan</a></p></div>
+    <div class="chk"><div class="top"><b>樂天銀行</b><span class="tag internal">無變化（間接查證）</span></div><div class="proj">查核專案：樂天貸</div><p>2.32% 起、500 萬、120 期，開辦費 888 元優惠至 2027-03-31；官網 JS 頁文字擷取不到，數字為彙整站查官網，綁約月數未查到</p><p class="src">來源：<a href="https://www.rakuten-bank.com.tw/portal/product/loan" target="_blank" rel="noopener">https://www.rakuten-bank.com.tw/portal/product/loan</a></p></div>
+    <div class="chk"><div class="top"><b>凱基銀行</b><span class="tag old">已到期・延續未查到</span></div><div class="proj">查核專案：10 年期信貸、專業新世貸</div><p>10 年期信貸 3.28% 起／1,000 萬活動至 2026-12-31 已到期，2027 延續或新專案未查到；專業新世貸 2.88% 起 2027 期間亦未查到、未明列軍人</p><p class="src">來源：<a href="https://www.kgibank.com.tw/webpages/loan-personal-campaign/index.html" target="_blank" rel="noopener">https://www.kgibank.com.tw/webpages/loan-personal-campaign/index.html</a></p></div>
+    <div class="chk"><div class="top"><b>台新 Richart</b><span class="tag secured">無變化</span></div><div class="proj">查核專案：Richart 信貸</div><p>2.58% 起、1～500 萬、6～120 期，優惠活動至 2027-02-19；15 萬以下免綁約，15 萬以上綁約月數與開辦費官網公開數字未查到</p><p class="src">來源：<a href="https://richart.tw/TSDIB_RichartWeb/loan/all-personal-loan" target="_blank" rel="noopener">https://richart.tw/TSDIB_RichartWeb/loan/all-personal-loan</a></p></div>
+    <div class="chk"><div class="top"><b>元大銀行</b><span class="tag secured">無變化</span></div><div class="proj">查核專案：鑽金貸、指數型房貸</div><p>信貸前三期 1.68% 起、第 4 期起 2.99%～13%、最高 1,000 萬、最長 10 年（官網頁直接查到）；房貸最高鑑價 85%、最長 40 年、範例 2.80% 起；綁約月數未查到</p><p class="src">來源：<a href="https://www.yuantabank.com.tw/bankwebIMG/event/Bank_Act2022/loanapply/index.html" target="_blank" rel="noopener">https://www.yuantabank.com.tw/bankwebIMG/event/Bank_Act2022/loanapply/index.html</a></p></div>
+    <div class="chk"><div class="top"><b>中國信託</b><span class="tag internal">信貸申請期延至 2027-06-30</span></div><div class="proj">查核專案：購屋、轉增貸、信貸</div><p>購屋 3.02% 起／85 成／開辦費 20,000 元、轉增貸 3.54% 起／85 成／30 年無變化；信貸首期 0.01%、第 2 期起 2.99% 起／800 萬／7 年，申請期延至 2027-06-30，開辦費現行金額未確認；軍公教／二胎未查到</p><p class="src">來源：<a href="https://www.ctbcbank.com/content/dam/minisite/long/loan/mortgage/info.html" target="_blank" rel="noopener">https://www.ctbcbank.com/content/dam/minisite/long/loan/mortgage/info.html</a></p></div>
+    <div class="chk"><div class="top"><b>台北富邦</b><span class="tag secured">無變化</span></div><div class="proj">查核專案：購屋、轉增貸、理財家</div><p>購屋 2.85%～4.85%／鑑價 80%／30 年／帳管費 5,000 元；2.65% 起是原屋融資／轉增貸分期型；理財家循環型 3.35% 起、鑑價 80%、最長 5 年、費用 8,000 元；軍公教／二胎未查到</p><p class="src">來源：<a href="https://www.fubon.com/banking/personal/mortgage/home_loan/home_loan.htm" target="_blank" rel="noopener">https://www.fubon.com/banking/personal/mortgage/home_loan/home_loan.htm</a></p></div>
+    <div class="chk"><div class="top"><b>玉山銀行</b><span class="tag old">信貸換新專案</span></div><div class="proj">查核專案：房貸、理財型、二順位、e 指信貸</div><p>e 指信貸 2027-01-01～03-31 新專案：首期 0.01%、第 2 期起 2.99% 起、最高 800 萬；房貸一段式 2.88%～3.30% 起、每案費用 20,000 元無變化；理財型 3.05%～3.47% 起、二順位 3.99%～10% 起；公教信貸 3.95% 起未明文含軍人</p><p class="src">來源：<a href="https://www.esunbank.com/zh-tw/personal/loan/house/adjustable-rate-mortgages" target="_blank" rel="noopener">https://www.esunbank.com/zh-tw/personal/loan/house/adjustable-rate-mortgages</a></p></div>
+    <div class="chk"><div class="top"><b>國泰世華</b><span class="tag internal">無變化・基準較舊</span></div><div class="proj">查核專案：購屋、轉貸、循環型、二順位、信貸</div><p>一般購屋 2.82% 起、優質 2.76% 起、循環 3.32% 起、二順位 3.45% 起（20～150 萬）無變化；官網基準日 2025-05-24 較舊，2027-01-01 指數是否調整未查到新牌告；軍人適用未查到</p><p class="src">來源：<a href="https://www.cathaybk.com.tw/cathaybk/personal/loan/product/personal-loan/" target="_blank" rel="noopener">https://www.cathaybk.com.tw/cathaybk/personal/loan/product/personal-loan/</a></p></div>
+    <div class="chk"><div class="top"><b>永豐銀行</b><span class="tag old">期間更新・京城合併生效</span></div><div class="proj">查核專案：購屋、轉貸、理財型、私房錢、京城合併</div><p>購屋 2.7% 起／85 成／40 年、轉貸 2.6% 起／85 成／30 年、理財型 2.94% 起、私房錢 3.5% 起無變化；DAWHO 輕房貸優惠期間更新為 2027-01-01～12-31、2.6% 起；京城銀行 2027-01-01 併入永豐，原京城貸款由永豐承受、加碼不變，系統預計 2027-01-02 18:00 恢復</p><p class="src">來源：<a href="https://bank.sinopac.com/sinopacBT/webevents/Dawho/hot/mortgage/index.html" target="_blank" rel="noopener">https://bank.sinopac.com/sinopacBT/webevents/Dawho/hot/mortgage/index.html</a></p></div>
+    <div class="chk"><div class="top"><b>兆豐銀行</b><span class="tag internal">房貸無變化・信貸活動到期未查到延續</span></div><div class="proj">查核專案：優利房貸、循環理財型、信貸</div><p>優利房貸 2.723% 起／8 成／30 年、循環理財型 2.923% 起／鑑價 7 成無變化（官網新聞稿確認循環型）；信貸活動原訂至 2026 年底，2027 延續未查到；國軍／二胎未查到</p><p class="src">來源：<a href="https://www.megabank.com.tw/personal/loan/mrge-loan/mortgage/mortgage-diversity" target="_blank" rel="noopener">https://www.megabank.com.tw/personal/loan/mrge-loan/mortgage/mortgage-diversity</a></p></div>
+    <div class="chk"><div class="top"><b>星展銀行</b><span class="tag old">首期優惠到期・新條件未查到</span></div><div class="proj">查核專案：星富貸／星享貸、指數型房貸</div><p>首期優惠至 2026-12-31 已到期，2027 新條件未查到；星富貸 3.03% 起／500 萬／7 年、星享貸 3.16% 起／500 萬／10 年；房貸 2.45% 起優惠至 2027-01-31；軍公教／增貸／二胎／理財型未查到</p><p class="src">來源：<a href="https://shanghaodai.com/bank-loan-rates/" target="_blank" rel="noopener">https://shanghaodai.com/bank-loan-rates/</a></p></div>
+    <div class="chk"><div class="top"><b>渣打銀行</b><span class="tag internal">信貸補齊但已到期</span></div><div class="proj">查核專案：信貸、傳統型／循環型房貸</div><p>信貸限時專案首期 0.01%、第 2 期起 2.68% 起、手續費 0 元，2026-12-31 前進件已到期、2027 新專案未查到；傳統型房貸 2.4% 起、循環型 2.58% 起／上限 80%／最高 3,000 萬無變化</p><p class="src">來源：<a href="https://www.sc.com/content/dam/sc/tw/zh_tw/mortgages/docs/heloc-user-guide.pdf" target="_blank" rel="noopener">https://www.sc.com/content/dam/sc/tw/zh_tw/mortgages/docs/heloc-user-guide.pdf</a></p></div>
+    <div class="chk"><div class="top"><b>臺灣銀行</b><span class="tag old">待確認／國軍房貸到期</span></div><div class="proj">查核專案：國軍信貸／房貸、築巢優利貸</div><p>國軍信貸官方仍列 2.121% 起、依公式約 2.246% 起待確認；國軍房貸辦理期限至 2026-12-31 已到期、2027 延續未查到；築巢優利貸 2.31% 軍職不適用</p><p class="src">來源：<a href="https://cln.bot.com.tw/fln/fln01002/020?product=CLN_03" target="_blank" rel="noopener">https://cln.bot.com.tw/fln/fln01002/020?product=CLN_03</a></p></div>
+    <div class="chk"><div class="top"><b>合作金庫</b><span class="tag internal">國軍購屋已更新・信貸待親驗</span></div><div class="proj">查核專案：國軍專案、國軍購屋、軍公教信貸</div><p>國軍購屋官網已更新 2.31% 起、最長 40 年；國軍信貸第三方查官網已見 2.246% 起、今日抓到舊快取未能親驗，免保 120 萬、徵保 300 萬；軍公教信貸是否反映郵儲調息未查到</p><p class="src">來源：<a href="https://www.tcb-bank.com.tw/personal-banking/loan/credit-loan/policy-loan-overview/policy-loan-08" target="_blank" rel="noopener">https://www.tcb-bank.com.tw/personal-banking/loan/credit-loan/policy-loan-overview/policy-loan-08</a></p></div>
+    <div class="chk"><div class="top"><b>土地銀行</b><span class="tag old">一般房貸升至 2.625% 起</span></div><div class="proj">查核專案：國軍專案、貼心相貸、房貸</div><p>國軍信貸 2.246% 起（依軍階）無變化；一般購屋房貸 2.625% 起（2026-12-10 為 2.575% 起）；貼心相貸公式 2.27%、最高 200 萬、至 2027-06-30，條文未列軍人</p><p class="src">來源：<a href="https://www.mnd.gov.tw/File/55597" target="_blank" rel="noopener">https://www.mnd.gov.tw/File/55597</a></p></div>
+    <div class="chk"><div class="top"><b>華南銀行</b><span class="tag internal">無變化・舊基準須確認</span></div><div class="proj">查核專案：真心好貸、快易貸、房貸、理財型</div><p>真心好貸明文不含軍職且頁面基準日舊；快易貸 2.49% 起／500 萬／7 年；定儲指數房貸一段式 2.55% 起；國軍專案未查到</p><p class="src">來源：<a href="https://www.hncb.com.tw/wps/portal/HNCB/per_finance/loan/credit/true_heart_loan" target="_blank" rel="noopener">https://www.hncb.com.tw/wps/portal/HNCB/per_finance/loan/credit/true_heart_loan</a></p></div>
+    <div class="chk"><div class="top"><b>彰化銀行</b><span class="tag old">2027-02-23 信貸開辦費新制</span></div><div class="proj">查核專案：購屋、理財型、信貸、開辦費</div><p>購屋 2.6% 起／8 成／30 年無變化；理財型分期 2.7% 起、循環 3.02% 起；官網收費表公告 2027-02-23 起信貸開辦費改按申貸金額千分之 1.5（公教最低 2,000、一般最低 6,600 元）；一般信貸 4.61% 今日未查到可核對來源</p><p class="src">來源：<a href="https://www.bankchb.com/frontend/mashup.jsp?funcId=ebd36fcb15" target="_blank" rel="noopener">https://www.bankchb.com/frontend/mashup.jsp?funcId=ebd36fcb15</a></p></div>
+    <div class="chk"><div class="top"><b>第一銀行</b><span class="tag internal">開辦費新制仍公告</span></div><div class="proj">查核專案：公教／薪轉信貸、購屋、理財型、開辦費</div><p>購屋 2.7% 起無變化；官網收費標準確認 2027-01-19 起擔保貸款開辦費千分之 1.5、最低 6,000 元，無擔保每件 9,000 元；公教信貸對象未列軍人、利率今日未查到可核對來源</p><p class="src">來源：<a href="https://ibank.firstbank.com.tw/NetBankNonTxn/ConsumerLoans/index.html" target="_blank" rel="noopener">https://ibank.firstbank.com.tw/NetBankNonTxn/ConsumerLoans/index.html</a></p></div>
+    <div class="chk"><div class="top"><b>上海商銀</b><span class="tag internal">房貸無變化・信貸未查到</span></div><div class="proj">查核專案：超優貸、指數型／活用型房貸</div><p>房貸 2.68% 起／30 年、開辦費 9,000 元無變化；超優貸今日未查到可核對最新條件，不能宣稱無變化；軍公教／二胎未查到</p><p class="src">來源：<a href="https://www.scsb.com.tw/content/ind/ind_06_a1.html" target="_blank" rel="noopener">https://www.scsb.com.tw/content/ind/ind_06_a1.html</a></p></div>
+    <div class="chk"><div class="top"><b>王道銀行</b><span class="tag internal">無變化・須確認</span></div><div class="proj">查核專案：一般信貸、一般房貸</div><p>信貸 3.49%～16%／500 萬／7 年、開辦費 9,000 元；房貸 2.45% 起／30 年、僅一順位；軍公教／二胎／理財型未查到，頁面基準日較舊</p><p class="src">來源：<a href="https://www.o-bank.com/zh-tw/retail/loan/personal/personalmain" target="_blank" rel="noopener">https://www.o-bank.com/zh-tw/retail/loan/personal/personalmain</a></p></div>
+    <div class="chk"><div class="top"><b>遠東 Bankee</b><span class="tag old">到期／更正昨版資訊</span></div><div class="proj">查核專案：Online 貸、成益迅、樂轉貸、二順位</div><p>Online 貸官網活動 2.38% 起、1～10 年、開辦費 2,588～8,000 元綁約減免最低 0 元，活動至 2026-12-31 已到期、2027 延續未查到（昨版「2027 新活動 2.88% 起」查官網無此活動，今日更正）；成益迅 3.23% 起／200～700 萬／年收 110 萬以上無變化；樂轉貸至 2026-12-31 已到期、延續未查到；二順位 4.0% 起為整理資料</p><p class="src">來源：<a href="https://www.feib.com.tw/upload/personalloan/event/PL2/FEIBEVENT.html" target="_blank" rel="noopener">https://www.feib.com.tw/upload/personalloan/event/PL2/FEIBEVENT.html</a></p></div>
+    <div class="chk"><div class="top"><b>中央銀行</b><span class="tag secured">無新變化</span></div><div class="proj">查核專案：升息與房市信用管制</div><p>2026-12-17 升息半碼至 2.125%、12-18 起第 2 戶取消成數上限但無寬限期、第 3 戶／高價住宅最高 4 成；未查到 2026-12-18 後新公告</p><p class="src">來源：<a href="https://www.cna.com.tw/news/afe/202612170250.aspx" target="_blank" rel="noopener">https://www.cna.com.tw/news/afe/202612170250.aspx</a></p></div>
+    <div class="chk"><div class="top"><b>金管會／銀行公會</b><span class="tag secured">無新管制</span></div><div class="proj">查核專案：DBR 22 倍、股票市值與股利認列</div><p>2026-12-23 起股票／ETF 市值不宜折算月收入、DBR 22 倍；12-28 補充股息認列未新增規範、屬各銀行認定，舊案處理待研議；未查到 2026-12-28 後新函文，也未查到 2027 新收入認列或軍公教新制</p><p class="src">來源：<a href="https://www.cna.com.tw/news/afe/202612270065.aspx" target="_blank" rel="noopener">https://www.cna.com.tw/news/afe/202612270065.aspx</a></p></div>
   </section>
 </details>
 
   <details class="fold" data-fold="sources"><summary><span>資料來源與免責說明</span><span class="foldSub">查核日期與試算性質</span></summary><footer class="footnote" style="margin:0 18px 14px">
-    <p><b>資料來源與日期</b>：使用者提供的 LINE 群組「布萊恩的股票質押&amp;貸款手札」聊天記錄（2025/2 起，含信貸／房貸自動回覆與群友實測經驗）＋ 2026-12-31 查核的公開銀行資訊。兩者衝突時以最新法規為準：股票市值認列信貸屬舊制，已標示失效。</p>
-    <p>試算用的銀行利率與法規參數集中在程式碼的 RATES 常數區（更新日期 2026-12-31，來源網址見「每日查核紀錄」逐間連結），改參數只改那一區。</p>
+    <p><b>資料來源與日期</b>：使用者提供的 LINE 群組「布萊恩的股票質押&amp;貸款手札」聊天記錄（2025/2 起，含信貸／房貸自動回覆與群友實測經驗）＋ 2027-01-02 查核的公開銀行資訊。兩者衝突時以最新法規為準：股票市值認列信貸屬舊制，已標示失效。</p>
+    <p>試算用的銀行利率與法規參數集中在程式碼的 RATES 常數區（更新日期 2027-01-02，來源網址見「每日查核紀錄」逐間連結），改參數只改那一區。</p>
     <p>本頁為試算與整理工具，所有金額、利率、成數均為估算，不保證核貸，也不構成借貸或投資建議。申貸前請向銀行確認最新方案、費用、綁約與違約金條款。</p>
   </footer></details>
 </main>
@@ -1076,7 +1077,7 @@ details.fold>summary:focus-visible{outline:3px solid var(--gold);outline-offset:
 
 <script>
 /* ===== 區塊 J0｜RATES 參數區：銀行利率與法規參數集中管理（改參數只改這裡）=====
-   更新日期：2026-12-31。來源（逐間完整查核見頁面「每日查核紀錄」）：
+   更新日期：2027-01-02。來源（逐間完整查核見頁面「每日查核紀錄」）：
    金管會 DBR 22 倍與股票市值不認列 https://www.cna.com.tw/news/afe/202612270065.aspx
    央行升息與成數管制 https://www.cna.com.tw/news/afe/202612170250.aspx
    國軍專案公式（郵儲 1.845%＋0.401%）https://www.mnd.gov.tw/File/55597
@@ -1086,7 +1087,7 @@ details.fold>summary:focus-visible{outline:3px solid var(--gold);outline-offset:
    遠銀 Online 貸／Bankee https://www.feib.com.tw/upload/personalloan/event/PL2/FEIBEVENT.html
    以下試算利率為各管道代表值（皆為「起／約」），以銀行審核為準。 */
 var RATES = {
-  updated: '2026-12-31',
+  updated: '2027-01-02',
   dbrMultiple: 22,          /* DBR 22 倍硬上限 */
   secondLtvCap: 0.85,       /* 二胎補到鑑價 85% */
   secondCapWan: 600,        /* 銀行二胎額度上限（萬） */
@@ -1259,7 +1260,7 @@ function calc(){
   if (window.acCalc) acCalc();
   if (window.scCalc) scCalc();
 
-  lastSummary = '【信貸房貸試算・資料查核 2026-12-31】\n'
+  lastSummary = '【信貸房貸試算・資料查核 2027-01-02】\n'
     + '認列年收 '+fmtWan(annualIncome)+'（薪資'+fmtWan(salary)+'＋股息'+fmtWan(dividend)+'＋房租'+fmtWan(rent)+'）\n'
     + '信貸上限（DBR22）'+fmtWan(creditMax)+'；房貸總額度上限 '+fmtWan(mortgageMax)+'，增貸空間 '+fmtWan(refiSpace)+'\n'
     + '新增資金合計 '+fmtWan(totalNew)+'\n'
@@ -1314,10 +1315,10 @@ var banks = {
     {name:'樂天銀行・樂天貸', tag:'純網銀', rate:'2.32% 起', rows:[['最高額度','500 萬'],['最長年限','10 年'],['適合','純網銀優先順位，線上申辦']]},
     {name:'將來銀行・免等貸', tag:'純網銀', rate:'2.72% 起', rows:[['計息','一段式'],['最高額度','800 萬'],['申請門檻','年收 25 萬可申請'],['綁約','12 個月']]},
     {name:'連線銀行（LINE Bank）分期信貸', tag:'純網銀', rate:'3.08% 起', rows:[['額度範圍','10 萬–800 萬'],['注意','群組經驗：很吃任職公司條件']]},
-    {name:'凱基銀行 10 年期信貸', tag:'實體銀行', rate:'3.28% 起', rows:[['最高額度','1,000 萬'],['到期','專案至 2026-12-31，明天起須重查'],['注意','專業新世貸 2.88% 起／1,000 萬亦至 2026-12-31，未明列軍人；舊制股票認列 12% 已失效']]},
+    {name:'凱基銀行 10 年期信貸', tag:'實體銀行', rate:'3.28% 起', rows:[['最高額度','1,000 萬'],['到期','活動至 2026-12-31 已到期，2027 延續未查到'],['注意','專業新世貸 2.88% 起 2027 期間未查到，未明列軍人；舊制股票認列 12% 已失效']]},
     {name:'台新 Richart 信貸', tag:'數位帳戶', rate:'2.58% 起', rows:[['最高額度','500 萬'],['最長年限','120 期（10 年）']]},
     {name:'元大銀行・鑽金貸', tag:'實體銀行', rate:'2.99% 起', rows:[['利率','前三期 1.68% 起、第 4 期起 2.99–13%'],['最高額度','1,000 萬'],['最長年限','10 年'],['未查到','綁約月數未查到']]},
-    {name:'遠東銀行・Online 貸（2027 新活動）', tag:'實體銀行', rate:'2.88% 起', rows:[['期間','2027-01-01～2027-06-30'],['年限／費用','1–10 年、開辦費 0 元起'],['注意','明載 DBR 22 倍；10 年期降月付不突破上限']]},
+    {name:'遠東銀行・Online 貸', tag:'實體銀行', rate:'2.38% 起', rows:[['期間','官網活動至 2026-12-31 已到期，2027 延續未查到'],['年限／費用','1–10 年、開辦費 2,588～8,000 元綁約減免最低 0 元'],['注意','明載 DBR 22 倍；昨版 2.88% 新活動說法已更正']]},
     {name:'遠東 Bankee・成益迅', tag:'數位帳戶', rate:'3.23% 起', rows:[['額度／年限','200–700 萬・10 年期'],['門檻','年收 110 萬以上（你約 114.75 萬表面符合，仍卡 DBR 約 210 萬且須審核）'],['費用','開辦費 777 元、綁約 1 年、提前清償 2%']]}
   ],
   mortgage: [
@@ -1923,7 +1924,7 @@ milCombo();
 /* ===== 區塊 J8｜全管道總表試算開關＋收合區塊（目錄跳轉自動展開） ===== */
 var acDefs = [
  {id:'acRefi', name:'① 原銀行增貸', on:true, group:'house',
-  desc:'額度：鑑價×成數－剩餘本金｜利率 2026-12-31 查核（永豐轉貸 2.6% 起 85 成 30 年／購屋 2.7% 起 40 年、兆豐優利 2.723% 起 8 成 30 年、富邦購屋 2.85% 起／轉增貸 2.65% 起、玉山 2.88–3.30% 起、中信購屋 3.02% 起／轉增貸 3.54% 起 85 成）｜DBR：不算（有擔保）｜月付：本息攤還（試算 2.6%・30 年）｜風險：用途切結、無寬限期（第 2 戶以上）'},
+  desc:'額度：鑑價×成數－剩餘本金｜利率 2027-01-02 查核（永豐轉貸 2.6% 起 85 成 30 年／購屋 2.7% 起 40 年、兆豐優利 2.723% 起 8 成 30 年、富邦購屋 2.85% 起／轉增貸 2.65% 起、玉山 2.88–3.30% 起、中信購屋 3.02% 起／轉增貸 3.54% 起 85 成）｜DBR：不算（有擔保）｜月付：本息攤還（試算 2.6%・30 年）｜風險：用途切結、無寬限期（第 2 戶以上）'},
  {id:'acTransfer', name:'② 轉增貸（換銀行）', on:false, group:'house',
   desc:'額度：新銀行鑑價×成數－原房貸餘額，與增貸共用同一房屋空間、合計只計一次｜利率約 2.65% 起｜DBR：不算｜月付：本息攤還（試算 2.65%・30 年）｜風險：代書／設定費、原銀行違約金、重新審核收入'},
  {id:'acWealth', name:'③ 理財型房貸（循環動用）', on:false, group:'house',
@@ -2009,7 +2010,7 @@ window.acCalc = function(){
   $('acTotal').textContent = fmtWan(total);
   $('acTotalNote').textContent = '每月還款合計約 '+fmtYuan(monthly)+'（各管道試算利率與年限見每條說明）；房屋空間 '+fmtWan(houseSpace)
     +' 只計一次。試算性質，以審核為準。';
-  acSummary = '【全合法管道試算・2026-12-31 查核】合計 '+fmtWan(total)+'，每月還款約 '+fmtYuan(monthly)+'\n'
+  acSummary = '【全合法管道試算・2027-01-02 查核】合計 '+fmtWan(total)+'，每月還款約 '+fmtYuan(monthly)+'\n'
     + acDefs.filter(function(c){return counted[c.id]>0;}).map(function(c){
         return c.name+'：'+fmtWan(counted[c.id])+'，月付約 '+fmtYuan(payOf(c.id,counted[c.id])); }).join('\n')
     + '\n共用額度不重複計；試算性質，以承辦機構審核為準，不保證核貸。';
@@ -2135,7 +2136,7 @@ window.scCalc = function(){
     + (ltv<=0.4 ? '第 3 戶以上／高價住宅總成數上限 4 成，二胎不能再補到 85%，以 0 計。'
        : '再加銀行二胎補到 85% 約 <span class="mono">'+fmtWan(secondAmt)+'</span>（利率高、總成數受央行管制，只補差額），全加總約 <span class="mono">'+fmtWan(mainTotal+secondAmt)+'</span>。')
     + '股票 1,000 萬不質押、不計入合計。</p>';
-  scSummary = '【我的情境總攻略・2026-12-31 查核】月薪8.5萬×13.5個月年薪114.75萬，一間房，股票1000萬不質押\n'
+  scSummary = '【我的情境總攻略・2027-01-02 查核】月薪8.5萬×13.5個月年薪114.75萬，一間房，股票1000萬不質押\n'
     + '信貸上限 '+fmtWan(creditCap)+'（國軍專案 '+fmtWan(mil)+'＋一般信貸 '+fmtWan(gen)+'，月付合計 '+fmtYuan(milPay+genPay)+'）\n'
     + '增貸空間 '+fmtWan(houseSpace)+'（鑑價 '+fmtWan(appraisal)+'×'+Math.round(ltv*100)+'%－剩餘 '+fmtWan(mortgage)+'）\n'
     + '主力合計 '+fmtWan(mainTotal)+'，每月還款約 '+fmtYuan(milPay+genPay+housePay)+'；二胎補差額約 '+fmtWan(secondAmt)+'\n'
